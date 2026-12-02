@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de uso · RESMED+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* guia d'ús: columna de lectura amb índex lateral fix a pantalla ampla */
+  --deep:#0d1d2b; --panel:#172f43; --ink:#e7eef3; --muted:#9fb3c2; --line:#2a4660; --accent:#f2b84b; --sea:#bcdcec;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16.5px/1.6 var(--body)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:40px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px}
+nav .home{font:600 26px/1 var(--display);text-decoration:none;color:var(--ink);display:block;margin-bottom:14px}
+nav .home span{color:var(--accent)}
+nav .langs{display:flex;gap:4px;margin:-4px 0 14px}
+nav .langs a{font:600 12px var(--body);letter-spacing:.04em;padding:2px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);text-decoration:none}
+nav .langs a[aria-current]{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-left:1px solid var(--line)}
+nav li a{display:block;padding:2px 0 2px 12px;color:var(--muted);text-decoration:none}
+nav li a:hover{color:var(--ink)}
+nav .apps{display:grid;gap:6px;margin-top:18px}
+nav .apps a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;text-decoration:none;color:var(--ink);font-weight:500}
+nav .apps a:hover{border-color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1{font:600 clamp(36px,5vw,50px)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 30px/1.1 var(--display);margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 20px/1.2 var(--display);letter-spacing:.02em;margin:26px 0 6px;color:var(--accent)}
+p,li{max-width:68ch}
+.lead{font-size:18.5px;color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.kbd,kbd{font:500 13px ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ui{font-weight:600;color:#fff;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td:first-child{white-space:nowrap}
+.sym{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:16px 0;font-size:15.5px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1b1608;font:600 15px/26px var(--display);text-align:center}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{height:64px;width:auto;background:#fff;border-radius:6px;padding:5px 8px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}nav ol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Índice">
+  <a class="home" href="../index.html#es">RESMED<span>+</span></a>
+  <div class="langs"><a href="index.html" lang="ca">CA</a><a href="fr.html" lang="fr">FR</a><a href="en.html" lang="en">EN</a><a href="es.html" aria-current="page">ES</a></div>
+  <ol>
+    <li><a href="#que-es">Qué es</a></li>
+    <li><a href="#primer-cop">Vistazo general</a></li>
+    <li><a href="#comencar">Empezar en 4 pasos</a></li>
+    <li><a href="#periode">Elegir el periodo</a></li>
+    <li><a href="#reproduir">Reproducir la animación</a></li>
+    <li><a href="#mapa">Moverse por el mapa</a></li>
+    <li><a href="#simbols">Qué significa cada símbolo</a></li>
+    <li><a href="#especies">Especies e individuos</a></li>
+    <li><a href="#capes">Capas y ajustes</a></li>
+    <li><a href="#info">Cifras, patrón diario y detalle</a></li>
+    <li><a href="#calcul">Cómo se ha calculado</a></li>
+    <li><a href="#problemes">Problemas frecuentes</a></li>
+  </ol>
+  <div class="apps"><a href="../index.html#es">Abrir la aplicación →</a></div>
+</nav>
+
+<main>
+<h1>Cómo funciona el mapa de movimiento RESMED+</h1>
+<p class="lead">Esta guía explica cómo utilizar la aplicación de movimiento de peces del proyecto RESMED+: qué se ve en el mapa, cómo elegir especies y fechas, y cómo reproducir la animación.</p>
+
+<h2 id="que-es">Qué es</h2>
+<p>Los peces de este estudio llevan una marca acústica que emite una señal codificada. Cuando un pez pasa cerca de un receptor submarino (a unos centenares de metros), el receptor registra su código y la hora. Con estas detecciones, la aplicación reconstruye dónde estaba cada pez a lo largo del tiempo y lo muestra como una animación sobre el mapa.</p>
+<p>La <a href="../index.html#es">aplicación</a> cubre toda la red de receptores, del delta del Ebro hasta Marsella: los receptores de RESMED (entre ellos los de las islas Medes, el Montgrí y la bahía de Pals), los de las redes colaboradoras ConnectMed y MigraToEbre, y receptores instalados en artes de pesca. En total, 506 individuos de 43 especies y 626 receptores, de agosto de 2020 a septiembre de 2026.</p>
+<p>No hace falta instalar nada: funciona en cualquier navegador actual, mejor en un ordenador que en un móvil.</p>
+
+<h2 id="primer-cop">Vistazo general</h2>
+<figure><img src="img/es/general.jpg" alt="Pantalla completa de la aplicación: cabecera con fechas y reproducción arriba, mapa en el centro, cronología abajo y panel de control a la derecha" width="1200" height="750"><figcaption>La pantalla tiene cuatro zonas: cabecera, mapa, cronología y panel lateral.</figcaption></figure>
+<table>
+  <thead><tr><th>Zona</th><th>Para qué sirve</th></tr></thead>
+  <tbody>
+    <tr><td>Cabecera (arriba)</td><td>Elegir las fechas (<span class="ui">Periodo</span>) y controlar la animación (<span class="ui">Reproducción</span>). Bajo el título puedes cambiar el idioma (<span class="ui">CA</span> · <span class="ui">FR</span> · <span class="ui">EN</span> · <span class="ui">ES</span>) y el botón amarillo <span class="ui">?</span> abre esta guía.</td></tr>
+    <tr><td>Mapa (centro)</td><td>Los peces se mueven entre los receptores. Arriba a la izquierda están la fecha y la hora que se muestran; debajo, la leyenda de especies; arriba a la derecha, el logo y los botones de zoom.</td></tr>
+    <tr><td>Cronología (abajo)</td><td>Cuántos individuos se detectaron cada día durante todo el estudio. Sirve para ver cuándo hay datos y para elegir periodos.</td></tr>
+    <tr><td>Panel (a la derecha)</td><td>Elegir especies e individuos, activar capas, ajustar la animación y consultar cifras y detalles.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="comencar">Empezar en 4 pasos</h2>
+<ol class="steps">
+  <li>Abre la aplicación. Por defecto aparece seleccionado todo el periodo de estudio y todas las especies, con el mapa de toda la red.</li>
+  <li>En la cronología de abajo, <strong>arrastra</strong> el ratón sobre un tramo con muchos datos (por ejemplo, un verano) para seleccionarlo.</li>
+  <li>En la cabecera, elige un <span class="ui">paso</span> de <span class="ui">6 horas</span> o <span class="ui">1 día</span>.</li>
+  <li>Pulsa <span class="ui">▶ Reproducir</span>. Para pararlo, vuelve a pulsar o usa la tecla <kbd>Espacio</kbd>.</li>
+</ol>
+
+<h2 id="periode">Elegir el periodo</h2>
+<figure><img src="img/es/cronologia.jpg" alt="Cronología de abajo con barras de colores por especie y un tramo seleccionado en amarillo" width="1110" height="85"><figcaption>Cronología: cada columna es un día; su altura es el número de individuos detectados, con los colores de cada especie. El fondo gris indica cuántos receptores estaban activos. El recuadro amarillo es el periodo seleccionado y la línea blanca, el momento que se muestra en el mapa.</figcaption></figure>
+<h3>En la cronología</h3>
+<table>
+  <thead><tr><th>Acción</th><th>Qué pasa</th></tr></thead>
+  <tbody>
+    <tr><td>Arrastrar</td><td>Selecciona un periodo nuevo, desde donde empiezas hasta donde sueltas.</td></tr>
+    <tr><td>Clic dentro del periodo</td><td>Lleva la animación a ese día.</td></tr>
+    <tr><td>Arrastrar la línea blanca</td><td>Avanza o retrocede la animación a mano, como una barra de vídeo.</td></tr>
+    <tr><td>Doble clic</td><td>Vuelve a seleccionar todo el periodo de estudio.</td></tr>
+  </tbody>
+</table>
+<h3>En la cabecera</h3>
+<p>Escribe las fechas en <span class="ui">desde</span> y <span class="ui">hasta</span>, o pulsa <span class="ui">Todo</span> para seleccionar todo el periodo de estudio.</p>
+<div class="note">El periodo seleccionado también determina las cifras del panel, la leyenda de especies, el patrón diario y las capas de uso y flujos por estación.</div>
+
+<h2 id="reproduir">Reproducir la animación</h2>
+<figure><img src="img/es/capcalera.jpg" alt="Cabecera con las fechas del periodo, el botón Todo, el selector de paso, el botón Reproducir, los botones de paso atrás y adelante y la barra de velocidad" width="1440" height="50"><figcaption>Cabecera: periodo a la izquierda y controles de reproducción a la derecha.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">paso</span></td><td>Cuánto tiempo representa cada paso de la animación: 1 hora, 3 horas, 6 horas, 1 día o 1 semana. Con pasos cortos se ven los movimientos entre el día y la noche; con pasos largos, las tendencias de meses o años.</td></tr>
+    <tr><td><span class="ui">▶ Reproducir</span> / <span class="ui">❚❚ Pausa</span></td><td>Inicia o detiene la animación. Al llegar al final del periodo, vuelve a empezar.</td></tr>
+    <tr><td><span class="ui">◀</span> <span class="ui">▶</span></td><td>Un paso atrás o adelante (también con las flechas <kbd>←</kbd> <kbd>→</kbd> del teclado).</td></tr>
+    <tr><td><span class="ui">velocidad</span></td><td>Cuántos pasos por segundo. Hacia la derecha, más rápido.</td></tr>
+  </tbody>
+</table>
+<div class="note">Reproducir seis años con paso de 1 día tarda más de 20 minutos. Para ver todo el estudio de una vez, usa el paso de 1 semana; para estudiar un mes concreto, selecciónalo y usa pasos de horas.</div>
+<p>Con pasos de menos de un día, el mapa se oscurece de noche según la hora real de la puesta y la salida del sol. El reloj muestra ☀ de día, ◐ en el crepúsculo y ☾ de noche.</p>
+
+<h2 id="mapa">Moverse por el mapa</h2>
+<table>
+  <thead><tr><th>Acción</th><th>Cómo</th></tr></thead>
+  <tbody>
+    <tr><td>Desplazar el mapa</td><td>Haz clic y arrastra.</td></tr>
+    <tr><td>Acercar / alejar</td><td>Rueda del ratón, o botones <span class="ui">+</span> y <span class="ui">−</span>.</td></tr>
+    <tr><td>Volver a la vista inicial</td><td>Botón <span class="ui">⌂</span>.</td></tr>
+    <tr><td>Ir a una zona</td><td>En el panel, apartado <span class="ui">Capas</span>, desplegable <span class="ui">Centrar el mapa en</span> (Banyuls, cabo de Creus, Medes, Tarragona…).</td></tr>
+    <tr><td>Ver la ficha de un pez</td><td>Pasa el ratón por encima del punto.</td></tr>
+    <tr><td>Seguir un solo pez</td><td>Haz clic en él. Para volver a verlos todos, en el panel elige <span class="ui">Individuo → Todos los seleccionados</span>.</td></tr>
+    <tr><td>Ver quién ha pasado por un receptor</td><td>Haz clic en el cuadrado del receptor. La información aparece en <span class="ui">Detalle</span>, en el panel.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="simbols">Qué significa cada símbolo</h2>
+<figure><img src="img/es/simbols.jpg" alt="Detalle del mapa en las islas Medes con puntos de colores, estelas, círculos vacíos, receptores y el límite de la reserva" width="520" height="500" style="max-width:520px"><figcaption>Detalle de las islas Medes durante la animación.</figcaption></figure>
+<table>
+  <thead><tr><th>Símbolo</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#f5e663" stroke="#0d1d2b"/></svg></span>Punto de color</td><td>Un pez detectado en este paso de tiempo. El color es la especie (ver la leyenda). Cuanto más grande el punto, más detecciones.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="16"><path d="M2 12 Q9 2 18 8" stroke="#f5e663" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></span>Estela</td><td>El camino que acaba de hacer el punto. Se puede alargar, acortar u ocultar.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#8a6b47" stroke-width="2.5"/></svg></span>Punto blanco con borde</td><td>Pez en <strong>recorrido</strong>: no se ha detectado durante un tiempo y después ha aparecido en otro receptor. Avanza desde la última detección hasta la siguiente. La línea continua es el tramo hecho; la discontinua, lo que le falta.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="none" stroke="#f5e663" stroke-width="1.6"/></svg></span>Círculo vacío</td><td>Última posición conocida de un pez que hace poco que no se detecta (hasta 48 horas, o dos pasos si el paso es largo).</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#1d3347" stroke="#fff"/></svg></span>Cuadrado lleno</td><td>Receptor activo en este momento.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="#6f8796"/></svg></span>Cuadrado vacío</td><td>Receptor que en este momento no estaba instalado.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><path d="M7 1 L13 12 L1 12 Z" fill="#d9a21b" stroke="#5a4300"/></svg></span>Triángulo dorado</td><td>Receptor instalado en un arte de pesca. Solo aparece cuando está activo.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="14"><path d="M1 7 H21" stroke="#c9780c" stroke-width="2"/></svg></span>Línea naranja</td><td>Límite de la reserva marina (continua: reserva integral; discontinua: zona de protección).</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#3f7d4e" opacity=".7"/></svg></span>Manchas de color en el mar</td><td>Hábitats: posidonia, cymodocea, coralígeno y fondo rocoso (ver la leyenda), donde hay cartografía disponible.</td></tr>
+  </tbody>
+</table>
+<p>Cuando hay muchos peces en el mismo receptor, los puntos se separan un poco para poder contarlos, y se mueven suavemente alrededor del receptor. Esta separación y este movimiento no son posiciones reales: el receptor solo sabe que el pez está cerca.</p>
+
+<h2 id="especies">Especies e individuos</h2>
+<figure style="max-width:330px"><img src="img/es/tauler.jpg" alt="Panel lateral con la lista de especies, el selector de individuo, las cifras del periodo y las capas" width="330" height="850"><figcaption>Panel lateral.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td>Lista de especies</td><td>Marca o desmarca cada especie. Cada fila muestra el nombre científico, el nombre común, el código y cuántos individuos tiene (los que se muestran / el total).</td></tr>
+    <tr><td><span class="ui">Busca especie o código…</span></td><td>Filtra la lista por nombre científico, nombre común o código (por ejemplo <em>dentón</em> o <em>DENDEN</em>).</td></tr>
+    <tr><td><span class="ui">Todas</span> / <span class="ui">Ninguna</span></td><td>Marca o desmarca todas las especies a la vez.</td></tr>
+    <tr><td><span class="ui">Mín. horas</span></td><td>Oculta los individuos con muy pocas detecciones (por defecto, menos de 5 horas), que a menudo son detecciones falsas. Pon 1 para verlo todo.</td></tr>
+    <tr><td><span class="ui">Individuo</span></td><td>Muestra solo un pez concreto. La lista incluye la talla y las horas detectado.</td></tr>
+    <tr><td><span class="ui">Han pasado por</span></td><td>Muestra solo los peces que han sido detectados en una zona, por ejemplo Banyuls o los receptores de pescadores. Útil para ver de dónde vienen y adónde van.</td></tr>
+  </tbody>
+</table>
+<p>La leyenda del mapa, a la izquierda, muestra solo las especies presentes en el periodo seleccionado, con el número de individuos de cada una.</p>
+
+<h2 id="capes">Capas y ajustes</h2>
+<table>
+  <thead><tr><th>Capa</th><th>Qué muestra</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Estelas</span></td><td>El rastro que deja cada punto al moverse.</td></tr>
+    <tr><td><span class="ui">Última posición</span></td><td>Los círculos vacíos de los peces que hace poco que no se detectan.</td></tr>
+    <tr><td><span class="ui">Recorrido entre detecciones</span></td><td>Los peces que se desplazan de un receptor a otro sin ser detectados por el camino.</td></tr>
+    <tr><td><span class="ui">Flujos entre estaciones</span></td><td>Flechas entre receptores: cuanto más gruesas, más veces los peces seleccionados han ido de un receptor al otro durante el periodo.</td></tr>
+    <tr><td><span class="ui">Uso por estación</span></td><td>Un círculo por receptor, de tamaño proporcional al tiempo total que han pasado allí los peces y dividido por especies.</td></tr>
+    <tr><td><span class="ui">Hábitats</span>, <span class="ui">Reserva marina</span></td><td>Fondos marinos y límites de protección.</td></tr>
+    <tr><td><span class="ui">Receptores</span>, <span class="ui">Nombres de estaciones</span></td><td>Los receptores, con su código y nombre.</td></tr>
+    <tr><td><span class="ui">Día / noche</span></td><td>Oscurece el mapa de noche (solo con pasos de menos de un día).</td></tr>
+  </tbody>
+</table>
+<h3>Ajustes</h3>
+<table>
+  <thead><tr><th>Ajuste</th><th>Función</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Longitud de la estela (s)</span></td><td>Cuántos segundos de movimiento dibuja la estela. 0 = sin estela.</td></tr>
+    <tr><td><span class="ui">Alargar el recorrido entre detecciones hasta (días)</span></td><td>Tiempo máximo sin detectar un pez para que aún se dibuje su recorrido hacia el receptor siguiente (de 1 a 365 días). Si el hueco es más largo, el pez desaparece hasta que se vuelve a detectar.</td></tr>
+    <tr><td><span class="ui">Movimiento alrededor del receptor (m)</span></td><td>Amplitud del movimiento suave de los puntos alrededor del receptor. 0 = quietos.</td></tr>
+    <tr><td><span class="ui">Centrar el mapa en</span></td><td>Lleva el mapa a una zona de la red.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="info">Cifras, patrón diario y detalle</h2>
+<ul>
+  <li><strong>En el periodo</strong>: número de individuos, especies y detecciones de los peces seleccionados dentro del periodo.</li>
+  <li><strong>Patrón diario (hora local)</strong>: a qué horas del día se detectan más los peces seleccionados. La franja oscura es la noche aproximada. Es útil para comparar especies diurnas y nocturnas.</li>
+  <li><strong>Detalle</strong>: ficha del pez (talla, sexo, fecha y lugar de liberación, tipo de marca, periodo detectado, horas y detecciones) o del receptor en el que hayas hecho clic (hábitat, profundidad, coordenadas y especies que han pasado por él). Desde la ficha de un pez, el botón <span class="ui">Periodo de este individuo</span> selecciona las fechas en que se detectó.</li>
+</ul>
+
+<h2 id="calcul">Cómo se ha calculado</h2>
+<ul>
+  <li><strong>Posición del pez.</strong> En cada paso de tiempo, la posición es el <em>centro de actividad</em>: la media de las coordenadas de los receptores que lo han detectado, ponderada por el número de detecciones. No es una posición GPS: el pez está en algún lugar al alcance de esos receptores.</li>
+  <li><strong>Movimiento entre pasos.</strong> Entre dos posiciones consecutivas, el punto sigue una curva suave para que la animación se pueda seguir.</li>
+  <li><strong>Recorrido entre detecciones.</strong> Cuando un pez deja de detectarse y reaparece en otro receptor, el recorrido dibujado es el camino más corto por mar, a velocidad constante. No es la ruta real, que no conocemos.</li>
+  <li><strong>Siempre en el mar.</strong> Las posiciones que, por la media, caían en tierra (por ejemplo, entre receptores a ambos lados de un cabo) se han desplazado al punto de mar más cercano.</li>
+  <li><strong>Movimiento alrededor del receptor.</strong> Es decorativo, para hacer la animación más legible; no sale de los datos.</li>
+  <li><strong>Detecciones excluidas.</strong> Se han descartado detecciones aisladas en redes lejanas (norte de Europa, Algarve), que muy probablemente son códigos coincidentes.</li>
+</ul>
+<div class="note">Que un pez no aparezca en el mapa no quiere decir que no esté: solo quiere decir que ningún receptor activo lo ha detectado en ese momento.</div>
+
+<h2 id="problemes">Problemas frecuentes</h2>
+<h3>No se ve ningún pez</h3>
+<p>Comprueba que hay especies marcadas en la lista, que el periodo tiene datos (mira la cronología), que <span class="ui">Individuo</span> está en <span class="ui">Todos los seleccionados</span> y que <span class="ui">Han pasado por</span> está en <span class="ui">Cualquier zona</span>. Si has acercado mucho el mapa, pulsa <span class="ui">⌂</span> para volver a ver toda la red.</p>
+<h3>La animación va muy lenta o muy rápida</h3>
+<p>Cambia el <span class="ui">paso</span> y la <span class="ui">velocidad</span>. Para periodos largos, paso de 1 semana; para pocos días, paso de 1 o 3 horas.</p>
+<h3>Hay demasiados puntos y no se ve nada</h3>
+<p>Pulsa <span class="ui">Ninguna</span> y marca solo una o dos especies, o acércate con el zoom a una zona.</p>
+<h3>La página tarda en cargar</h3>
+<p>La aplicación contiene unas 900.000 horas de datos y puede tardar unos segundos mientras aparece «Cargando detecciones…». Con una conexión lenta, espera un poco.</p>
+<h3>En el móvil se ve pequeño</h3>
+<p>Funciona, pero está pensada para pantallas de ordenador. En el móvil el panel queda debajo del mapa.</p>
+
+<footer>
+  <img src="img/logo.jpg" alt="RESMED+ · Interreg POCTEFA · Cofinanciado por la Unión Europea" width="220" height="65">
+  <span>Proyecto RESMED+, cofinanciado por la Unión Europea a través del programa Interreg POCTEFA.</span>
+</footer>
+</main>
+</div>
+</body>
+</html>

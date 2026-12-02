@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia d'ús · RESMED+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* guia d'ús: columna de lectura amb índex lateral fix a pantalla ampla */
+  --deep:#0d1d2b; --panel:#172f43; --ink:#e7eef3; --muted:#9fb3c2; --line:#2a4660; --accent:#f2b84b; --sea:#bcdcec;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16.5px/1.6 var(--body)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:40px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px}
+nav .home{font:600 26px/1 var(--display);text-decoration:none;color:var(--ink);display:block;margin-bottom:14px}
+nav .home span{color:var(--accent)}
+nav .langs{display:flex;gap:4px;margin:-4px 0 14px}
+nav .langs a{font:600 12px var(--body);letter-spacing:.04em;padding:2px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);text-decoration:none}
+nav .langs a[aria-current]{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-left:1px solid var(--line)}
+nav li a{display:block;padding:2px 0 2px 12px;color:var(--muted);text-decoration:none}
+nav li a:hover{color:var(--ink)}
+nav .apps{display:grid;gap:6px;margin-top:18px}
+nav .apps a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;text-decoration:none;color:var(--ink);font-weight:500}
+nav .apps a:hover{border-color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1{font:600 clamp(36px,5vw,50px)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 30px/1.1 var(--display);margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 20px/1.2 var(--display);letter-spacing:.02em;margin:26px 0 6px;color:var(--accent)}
+p,li{max-width:68ch}
+.lead{font-size:18.5px;color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.kbd,kbd{font:500 13px ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ui{font-weight:600;color:#fff;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td:first-child{white-space:nowrap}
+.sym{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:16px 0;font-size:15.5px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1b1608;font:600 15px/26px var(--display);text-align:center}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{height:64px;width:auto;background:#fff;border-radius:6px;padding:5px 8px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}nav ol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Índex">
+  <a class="home" href="../index.html#ca">RESMED<span>+</span></a>
+  <div class="langs"><a href="index.html" aria-current="page">CA</a><a href="fr.html" lang="fr">FR</a><a href="en.html" lang="en">EN</a><a href="es.html" lang="es">ES</a></div>
+  <ol>
+    <li><a href="#que-es">Què és</a></li>
+    <li><a href="#primer-cop">Primer cop d'ull</a></li>
+    <li><a href="#comencar">Començar en 4 passos</a></li>
+    <li><a href="#periode">Triar el període</a></li>
+    <li><a href="#reproduir">Reproduir l'animació</a></li>
+    <li><a href="#mapa">Moure's pel mapa</a></li>
+    <li><a href="#simbols">Què vol dir cada símbol</a></li>
+    <li><a href="#especies">Espècies i individus</a></li>
+    <li><a href="#capes">Capes i ajustos</a></li>
+    <li><a href="#info">Xifres, patró diari i detall</a></li>
+    <li><a href="#calcul">Com s'ha calculat</a></li>
+    <li><a href="#problemes">Problemes freqüents</a></li>
+  </ol>
+  <div class="apps"><a href="../index.html#ca">Obre l'aplicació →</a></div>
+</nav>
+
+<main>
+<h1>Com funciona el mapa de moviment RESMED+</h1>
+<p class="lead">Aquesta guia explica com fer servir l'aplicació de moviment de peixos del projecte RESMED+: què es veu al mapa, com triar espècies i dates, i com reproduir l'animació.</p>
+
+<h2 id="que-es">Què és</h2>
+<p>Els peixos d'aquest estudi porten una marca acústica que emet un senyal codificat. Quan un peix passa a prop d'un receptor submarí (a uns centenars de metres), el receptor en registra el codi i l'hora. Amb aquestes deteccions, l'aplicació reconstrueix on era cada peix al llarg del temps i ho mostra com una animació sobre el mapa.</p>
+<p>L'<a href="../index.html#ca">aplicació</a> cobreix tota la xarxa de receptors, del Delta de l'Ebre fins a Marsella: els receptors de RESMED (entre ells els de les Illes Medes, el Montgrí i la Badia de Pals), els de les xarxes col·laboradores ConnectMed i MigraToEbre, i receptors instal·lats en arts de pesca. En total, 506 individus de 43 espècies i 626 receptors, d'agost de 2020 a setembre de 2026.</p>
+<p>No cal instal·lar res: funciona en qualsevol navegador actual, millor en un ordinador que en un mòbil.</p>
+
+<h2 id="primer-cop">Primer cop d'ull</h2>
+<figure><img src="img/general.jpg" alt="Pantalla completa de l'aplicació: capçalera amb dates i reproducció a dalt, mapa al centre, cronologia a sota i tauler de control a la dreta" width="1200" height="750"><figcaption>La pantalla té quatre zones: capçalera, mapa, cronologia i tauler lateral.</figcaption></figure>
+<table>
+  <thead><tr><th>Zona</th><th>Per a què serveix</th></tr></thead>
+  <tbody>
+    <tr><td>Capçalera (a dalt)</td><td>Triar les dates (<span class="ui">Període</span>) i controlar l'animació (<span class="ui">Reproducció</span>). Sota el títol pots canviar l'idioma (<span class="ui">CA</span> · <span class="ui">FR</span> · <span class="ui">EN</span> · <span class="ui">ES</span>) i el botó groc <span class="ui">?</span> obre aquesta guia.</td></tr>
+    <tr><td>Mapa (centre)</td><td>Els peixos es mouen entre els receptors. A dalt a l'esquerra hi ha la data i l'hora que s'està mostrant; a sota, la llegenda d'espècies; a dalt a la dreta, el logo i els botons de zoom.</td></tr>
+    <tr><td>Cronologia (a sota)</td><td>Quants individus es van detectar cada dia durant tot l'estudi. Serveix per veure quan hi ha dades i per triar períodes.</td></tr>
+    <tr><td>Tauler (a la dreta)</td><td>Triar espècies i individus, activar capes, ajustar l'animació i consultar xifres i detalls.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="comencar">Començar en 4 passos</h2>
+<ol class="steps">
+  <li>Obre l'aplicació. Per defecte surt seleccionat tot el període d'estudi i totes les espècies, amb el mapa de tota la xarxa.</li>
+  <li>A la cronologia de sota, <strong>arrossega</strong> el ratolí sobre un tram amb moltes dades (per exemple, un estiu) per seleccionar-lo.</li>
+  <li>A la capçalera, tria un <span class="ui">pas</span> de <span class="ui">6 hores</span> o <span class="ui">1 dia</span>.</li>
+  <li>Prem <span class="ui">▶ Reprodueix</span>. Per aturar-ho, torna-hi a prémer o fes servir la tecla <kbd>Espai</kbd>.</li>
+</ol>
+
+<h2 id="periode">Triar el període</h2>
+<figure><img src="img/cronologia.jpg" alt="Cronologia de baix amb barres de colors per espècie i un tram seleccionat en groc" width="1110" height="85"><figcaption>Cronologia: cada columna és un dia; l'alçada és el nombre d'individus detectats, amb els colors de cada espècie. El fons gris indica quants receptors estaven actius. El requadre groc és el període seleccionat i la línia blanca, el moment que es mostra al mapa.</figcaption></figure>
+<h3>A la cronologia</h3>
+<table>
+  <thead><tr><th>Acció</th><th>Què passa</th></tr></thead>
+  <tbody>
+    <tr><td>Arrossegar</td><td>Selecciona un període nou, del punt on comences al punt on deixes anar.</td></tr>
+    <tr><td>Clic dins el període</td><td>Porta l'animació a aquell dia.</td></tr>
+    <tr><td>Arrossegar la línia blanca</td><td>Avança o retrocedeix l'animació a mà, com una barra de vídeo.</td></tr>
+    <tr><td>Doble clic</td><td>Torna a seleccionar tot el període d'estudi.</td></tr>
+  </tbody>
+</table>
+<h3>A la capçalera</h3>
+<p>Escriu les dates a <span class="ui">des de</span> i <span class="ui">fins a</span>, o prem <span class="ui">Tot</span> per seleccionar tot el període d'estudi.</p>
+<div class="note">El període seleccionat també decideix les xifres del tauler, la llegenda d'espècies, el patró diari i les capes d'ús i fluxos per estació.</div>
+
+<h2 id="reproduir">Reproduir l'animació</h2>
+<figure><img src="img/capcalera.jpg" alt="Capçalera amb les dates del període, el botó Tot, el selector de pas, el botó Reprodueix, els botons de pas enrere i endavant i la barra de velocitat" width="1440" height="50"><figcaption>Capçalera: període a l'esquerra i controls de reproducció a la dreta.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>Funció</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">pas</span></td><td>Quant temps representa cada pas de l'animació: 1 hora, 3 hores, 6 hores, 1 dia o 1 setmana. Amb passos curts es veuen els moviments del dia i la nit; amb passos llargs, les tendències de mesos o anys.</td></tr>
+    <tr><td><span class="ui">▶ Reprodueix</span> / <span class="ui">❚❚ Pausa</span></td><td>Inicia o atura l'animació. En arribar al final del període, torna a començar.</td></tr>
+    <tr><td><span class="ui">◀</span> <span class="ui">▶</span></td><td>Un pas enrere o endavant (també amb les fletxes <kbd>←</kbd> <kbd>→</kbd> del teclat).</td></tr>
+    <tr><td><span class="ui">velocitat</span></td><td>Quants passos per segon. A la dreta, més ràpid.</td></tr>
+  </tbody>
+</table>
+<div class="note">Reproduir sis anys amb pas d'1 dia triga més de 20 minuts. Per veure tot l'estudi de cop, fes servir el pas d'1 setmana; per estudiar un mes concret, selecciona'l i fes servir passos d'hores.</div>
+<p>Amb passos de menys d'un dia, el mapa s'enfosqueix de nit segons l'hora real de posta i sortida del sol. El rellotge mostra ☀ de dia, ◐ al crepuscle i ☾ de nit.</p>
+
+<h2 id="mapa">Moure's pel mapa</h2>
+<table>
+  <thead><tr><th>Acció</th><th>Com</th></tr></thead>
+  <tbody>
+    <tr><td>Desplaçar el mapa</td><td>Clica i arrossega.</td></tr>
+    <tr><td>Apropar / allunyar</td><td>Roda del ratolí, o botons <span class="ui">+</span> i <span class="ui">−</span>.</td></tr>
+    <tr><td>Tornar a la vista inicial</td><td>Botó <span class="ui">⌂</span>.</td></tr>
+    <tr><td>Anar a una zona</td><td>Al tauler, apartat <span class="ui">Capes</span>, desplegable <span class="ui">Centra el mapa a</span> (Banyuls, Cap de Creus, Medes, Tarragona…).</td></tr>
+    <tr><td>Veure la fitxa d'un peix</td><td>Passa el ratolí per sobre del punt.</td></tr>
+    <tr><td>Seguir un sol peix</td><td>Clica'l. Per tornar a veure'ls tots, al tauler tria <span class="ui">Individu → Tots els seleccionats</span>.</td></tr>
+    <tr><td>Veure qui ha passat per un receptor</td><td>Clica el quadrat del receptor. La informació surt a <span class="ui">Detall</span>, al tauler.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="simbols">Què vol dir cada símbol</h2>
+<figure><img src="img/simbols.jpg" alt="Detall del mapa a les Illes Medes amb punts de colors, cues, cercles buits, receptors i el límit de la reserva" width="520" height="500" style="max-width:520px"><figcaption>Detall de les Illes Medes durant l'animació.</figcaption></figure>
+<table>
+  <thead><tr><th>Símbol</th><th>Significat</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#f5e663" stroke="#0d1d2b"/></svg></span>Punt de color</td><td>Un peix detectat en aquest pas de temps. El color és l'espècie (vegeu la llegenda). Com més gran el punt, més deteccions.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="16"><path d="M2 12 Q9 2 18 8" stroke="#f5e663" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></span>Cua</td><td>El camí que acaba de fer el punt. Es pot allargar, escurçar o amagar.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#8a6b47" stroke-width="2.5"/></svg></span>Punt blanc amb vora</td><td>Peix en <strong>recorregut</strong>: no s'ha detectat durant un temps i després ha aparegut en un altre receptor. Avança des de l'última detecció fins a la següent. La línia contínua és el tram fet; la discontínua, el que li falta.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="none" stroke="#f5e663" stroke-width="1.6"/></svg></span>Cercle buit</td><td>Última posició coneguda d'un peix que fa poc que no es detecta (fins a 48 hores, o dos passos si el pas és llarg).</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#1d3347" stroke="#fff"/></svg></span>Quadrat ple</td><td>Receptor actiu en aquest moment.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="#6f8796"/></svg></span>Quadrat buit</td><td>Receptor que en aquest moment no estava instal·lat.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><path d="M7 1 L13 12 L1 12 Z" fill="#d9a21b" stroke="#5a4300"/></svg></span>Triangle daurat</td><td>Receptor instal·lat en un art de pesca. Només surt quan està actiu.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="14"><path d="M1 7 H21" stroke="#c9780c" stroke-width="2"/></svg></span>Línia taronja</td><td>Límit de la reserva marina (contínua: reserva integral; discontínua: zona de protecció).</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#3f7d4e" opacity=".7"/></svg></span>Taques de color al mar</td><td>Hàbitats: posidònia, cimodòcia, coral·ligen i fons rocós (vegeu la llegenda), on hi ha cartografia disponible.</td></tr>
+  </tbody>
+</table>
+<p>Quan hi ha molts peixos al mateix receptor, els punts se separen una mica perquè es puguin comptar, i es mouen suaument al voltant del receptor. Aquesta separació i aquest moviment no són posicions reals: el receptor només sap que el peix és a prop.</p>
+
+<h2 id="especies">Espècies i individus</h2>
+<figure style="max-width:330px"><img src="img/tauler.jpg" alt="Tauler lateral amb la llista d'espècies, el selector d'individu, les xifres del període i les capes" width="330" height="850"><figcaption>Tauler lateral.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>Funció</th></tr></thead>
+  <tbody>
+    <tr><td>Llista d'espècies</td><td>Marca o desmarca cada espècie. Cada fila mostra el nom científic, el nom en català, el codi i quants individus té (els que es mostren / el total).</td></tr>
+    <tr><td><span class="ui">Cerca espècie o codi…</span></td><td>Filtra la llista pel nom científic, el nom català o el codi (per exemple <em>déntol</em> o <em>DENDEN</em>).</td></tr>
+    <tr><td><span class="ui">Totes</span> / <span class="ui">Cap</span></td><td>Marca o desmarca totes les espècies alhora.</td></tr>
+    <tr><td><span class="ui">Mín. hores detectat</span></td><td>Amaga els individus amb molt poques deteccions (per defecte, menys de 5 hores), que sovint són deteccions falses. Posa 1 per veure-ho tot.</td></tr>
+    <tr><td><span class="ui">Individu</span></td><td>Mostra només un peix concret. La llista inclou la talla i les hores detectat.</td></tr>
+    <tr><td><span class="ui">Han passat per</span></td><td>Mostra només els peixos que han estat detectats en una zona, per exemple Banyuls o els receptors de pescadors. Útil per veure d'on venen i on van.</td></tr>
+  </tbody>
+</table>
+<p>La llegenda del mapa, a l'esquerra, mostra només les espècies que hi ha al període seleccionat, amb el nombre d'individus de cadascuna.</p>
+
+<h2 id="capes">Capes i ajustos</h2>
+<table>
+  <thead><tr><th>Capa</th><th>Què mostra</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Cues</span></td><td>El rastre que deixa cada punt en moure's.</td></tr>
+    <tr><td><span class="ui">Última posició</span></td><td>Els cercles buits dels peixos que fa poc que no es detecten.</td></tr>
+    <tr><td><span class="ui">Recorregut entre deteccions</span></td><td>Els peixos que es desplacen d'un receptor a un altre sense ser detectats pel camí.</td></tr>
+    <tr><td><span class="ui">Fluxos entre estacions</span></td><td>Fletxes entre receptors: com més gruixudes, més vegades els peixos seleccionats han anat d'un receptor a l'altre durant el període.</td></tr>
+    <tr><td><span class="ui">Ús per estació</span></td><td>Un cercle per receptor, de mida proporcional al temps total que hi han passat els peixos i dividit per espècies.</td></tr>
+    <tr><td><span class="ui">Hàbitats</span>, <span class="ui">Reserva marina</span></td><td>Fons marins i límits de protecció.</td></tr>
+    <tr><td><span class="ui">Receptors</span>, <span class="ui">Noms estacions</span></td><td>Els receptors i el seu codi i nom.</td></tr>
+    <tr><td><span class="ui">Dia / nit</span></td><td>Enfosqueix el mapa de nit (només amb passos de menys d'un dia).</td></tr>
+  </tbody>
+</table>
+<h3>Ajustos</h3>
+<table>
+  <thead><tr><th>Ajust</th><th>Funció</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Llargada cua (s)</span></td><td>Quants segons de moviment dibuixa la cua. 0 = sense cua.</td></tr>
+    <tr><td><span class="ui">Allarga el recorregut entre deteccions fins a (dies)</span></td><td>Temps màxim sense detectar un peix perquè encara es dibuixi el seu recorregut cap al receptor següent (d'1 a 365 dies). Si el buit és més llarg, el peix desapareix fins que es torna a detectar.</td></tr>
+    <tr><td><span class="ui">Moviment al voltant del receptor (m)</span></td><td>Amplitud del moviment suau dels punts al voltant del receptor. 0 = quiets.</td></tr>
+    <tr><td><span class="ui">Centra el mapa a</span></td><td>Porta el mapa a una zona de la xarxa.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="info">Xifres, patró diari i detall</h2>
+<ul>
+  <li><strong>Al període</strong>: nombre d'individus, espècies i deteccions dels peixos seleccionats dins el període.</li>
+  <li><strong>Patró diari (hora local)</strong>: en quines hores del dia es detecten més els peixos seleccionats. La franja fosca és la nit aproximada. És útil per comparar espècies diürnes i nocturnes.</li>
+  <li><strong>Detall</strong>: fitxa del peix (talla, sexe, data i lloc d'alliberament, tipus de marca, període a la zona, hores i deteccions) o del receptor que hagis clicat (hàbitat, fondària, coordenades i espècies que hi han passat). Des de la fitxa d'un peix, el botó <span class="ui">Període d'aquest individu</span> selecciona les dates en què es va detectar.</li>
+</ul>
+
+<h2 id="calcul">Com s'ha calculat</h2>
+<ul>
+  <li><strong>Posició del peix.</strong> En cada pas de temps, la posició és el <em>centre d'activitat</em>: la mitjana de les coordenades dels receptors que l'han detectat, ponderada pel nombre de deteccions. No és una posició GPS: el peix és en algun lloc a l'abast d'aquests receptors.</li>
+  <li><strong>Moviment entre passos.</strong> Entre dues posicions consecutives, el punt es mou seguint una corba suau perquè l'animació es pugui seguir.</li>
+  <li><strong>Recorregut entre deteccions.</strong> Quan un peix deixa de ser detectat i reapareix en un altre receptor, el recorregut dibuixat és el camí més curt per mar, a velocitat constant. No és la ruta real, que no coneixem.</li>
+  <li><strong>Sempre al mar.</strong> Les posicions que per la mitjana queien a terra (per exemple, entre receptors a banda i banda d'un cap) s'han desplaçat al punt de mar més proper.</li>
+  <li><strong>Moviment al voltant del receptor.</strong> És decoratiu, per fer l'animació més llegible; no surt de les dades.</li>
+  <li><strong>Deteccions excloses.</strong> S'han descartat deteccions aïllades en xarxes llunyanes (nord d'Europa, Algarve), que molt probablement són codis coincidents.</li>
+</ul>
+<div class="note">Que un peix no aparegui al mapa no vol dir que no hi sigui: només vol dir que cap receptor actiu l'ha detectat en aquell moment.</div>
+
+<h2 id="problemes">Problemes freqüents</h2>
+<h3>No es veu cap peix</h3>
+<p>Comprova que hi ha espècies marcades a la llista, que el període té dades (mira la cronologia), que <span class="ui">Individu</span> està a <span class="ui">Tots els seleccionats</span> i que <span class="ui">Han passat per</span> està a <span class="ui">Qualsevol zona</span>. Si has apropat molt el mapa, prem <span class="ui">⌂</span> per tornar a veure tota la xarxa.</p>
+<h3>L'animació va molt lenta o molt ràpida</h3>
+<p>Canvia el <span class="ui">pas</span> i la <span class="ui">velocitat</span>. Per a períodes llargs, pas d'1 setmana; per a pocs dies, pas d'1 o 3 hores.</p>
+<h3>Hi ha massa punts i no s'hi veu res</h3>
+<p>Prem <span class="ui">Cap</span> i marca només una o dues espècies, o apropa't amb el zoom a una zona.</p>
+<h3>La pàgina tarda a carregar</h3>
+<p>L'aplicació porta unes 900.000 hores de dades i pot trigar uns segons mentre surt «Carregant deteccions…». Amb una connexió lenta, espera una mica.</p>
+<h3>Al mòbil es veu petit</h3>
+<p>Funciona, però és pensada per a pantalles d'ordinador. Al mòbil el tauler queda a sota del mapa.</p>
+
+<footer>
+  <img src="img/logo.jpg" alt="RESMED+ · Interreg POCTEFA · Cofinançat per la Unió Europea" width="220" height="65">
+  <span>Projecte RESMED+, cofinançat per la Unió Europea a través del programa Interreg POCTEFA.</span>
+</footer>
+</main>
+</div>
+</body>
+</html>

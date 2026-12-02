@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'utilisation · RESMED+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* guia d'ús: columna de lectura amb índex lateral fix a pantalla ampla */
+  --deep:#0d1d2b; --panel:#172f43; --ink:#e7eef3; --muted:#9fb3c2; --line:#2a4660; --accent:#f2b84b; --sea:#bcdcec;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16.5px/1.6 var(--body)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:40px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px}
+nav .home{font:600 26px/1 var(--display);text-decoration:none;color:var(--ink);display:block;margin-bottom:14px}
+nav .home span{color:var(--accent)}
+nav .langs{display:flex;gap:4px;margin:-4px 0 14px}
+nav .langs a{font:600 12px var(--body);letter-spacing:.04em;padding:2px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);text-decoration:none}
+nav .langs a[aria-current]{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-left:1px solid var(--line)}
+nav li a{display:block;padding:2px 0 2px 12px;color:var(--muted);text-decoration:none}
+nav li a:hover{color:var(--ink)}
+nav .apps{display:grid;gap:6px;margin-top:18px}
+nav .apps a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;text-decoration:none;color:var(--ink);font-weight:500}
+nav .apps a:hover{border-color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1{font:600 clamp(36px,5vw,50px)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 30px/1.1 var(--display);margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 20px/1.2 var(--display);letter-spacing:.02em;margin:26px 0 6px;color:var(--accent)}
+p,li{max-width:68ch}
+.lead{font-size:18.5px;color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.kbd,kbd{font:500 13px ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ui{font-weight:600;color:#fff;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td:first-child{white-space:nowrap}
+.sym{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:16px 0;font-size:15.5px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1b1608;font:600 15px/26px var(--display);text-align:center}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{height:64px;width:auto;background:#fff;border-radius:6px;padding:5px 8px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}nav ol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sommaire">
+  <a class="home" href="../index.html#fr">RESMED<span>+</span></a>
+  <div class="langs"><a href="index.html" lang="ca">CA</a><a href="fr.html" aria-current="page">FR</a><a href="en.html" lang="en">EN</a><a href="es.html" lang="es">ES</a></div>
+  <ol>
+    <li><a href="#que-es">Présentation</a></li>
+    <li><a href="#primer-cop">Vue d'ensemble</a></li>
+    <li><a href="#comencar">Démarrer en 4 étapes</a></li>
+    <li><a href="#periode">Choisir la période</a></li>
+    <li><a href="#reproduir">Lancer l'animation</a></li>
+    <li><a href="#mapa">Se déplacer sur la carte</a></li>
+    <li><a href="#simbols">Signification des symboles</a></li>
+    <li><a href="#especies">Espèces et individus</a></li>
+    <li><a href="#capes">Couches et réglages</a></li>
+    <li><a href="#info">Chiffres, rythme journalier et détail</a></li>
+    <li><a href="#calcul">Méthode de calcul</a></li>
+    <li><a href="#problemes">Problèmes fréquents</a></li>
+  </ol>
+  <div class="apps"><a href="../index.html#fr">Ouvrir l'application →</a></div>
+</nav>
+
+<main>
+<h1>Comment fonctionne la carte des mouvements RESMED+</h1>
+<p class="lead">Ce guide explique comment utiliser l'application de mouvements des poissons du projet RESMED+ : ce que montre la carte, comment choisir les espèces et les dates, et comment lancer l'animation.</p>
+
+<h2 id="que-es">Présentation</h2>
+<p>Les poissons de cette étude portent une marque acoustique qui émet un signal codé. Lorsqu'un poisson passe près d'un récepteur sous-marin (à quelques centaines de mètres), le récepteur enregistre son code et l'heure. À partir de ces détections, l'application reconstitue la position de chaque poisson au fil du temps et l'affiche sous forme d'animation sur la carte.</p>
+<p>L'<a href="../index.html#fr">application</a> couvre tout le réseau de récepteurs, du delta de l'Èbre jusqu'à Marseille : les récepteurs RESMED (dont ceux des îles Medes, du Montgrí et de la baie de Pals), ceux des réseaux partenaires ConnectMed et MigraToEbre, et des récepteurs installés sur des engins de pêche. Au total, 506 individus de 43 espèces et 626 récepteurs, d'août 2020 à septembre 2026.</p>
+<p>Aucune installation n'est nécessaire : l'application fonctionne dans tout navigateur récent, de préférence sur ordinateur plutôt que sur mobile.</p>
+
+<h2 id="primer-cop">Vue d'ensemble</h2>
+<figure><img src="img/fr/general.jpg" alt="Écran complet de l'application : en-tête avec dates et lecture en haut, carte au centre, chronologie en bas et panneau de contrôle à droite" width="1200" height="750"><figcaption>L'écran comporte quatre zones : en-tête, carte, chronologie et panneau latéral.</figcaption></figure>
+<table>
+  <thead><tr><th>Zone</th><th>À quoi elle sert</th></tr></thead>
+  <tbody>
+    <tr><td>En-tête (en haut)</td><td>Choisir les dates (<span class="ui">Période</span>) et contrôler l'animation (<span class="ui">Lecture</span>). Sous le titre, vous pouvez changer de langue (<span class="ui">CA</span> · <span class="ui">FR</span> · <span class="ui">EN</span> · <span class="ui">ES</span>) ; le bouton jaune <span class="ui">?</span> ouvre ce guide.</td></tr>
+    <tr><td>Carte (centre)</td><td>Les poissons se déplacent entre les récepteurs. En haut à gauche : la date et l'heure affichées ; en dessous, la légende des espèces ; en haut à droite, le logo et les boutons de zoom.</td></tr>
+    <tr><td>Chronologie (en bas)</td><td>Le nombre d'individus détectés chaque jour pendant toute l'étude. Elle permet de voir quand il y a des données et de choisir des périodes.</td></tr>
+    <tr><td>Panneau (à droite)</td><td>Choisir les espèces et les individus, activer des couches, régler l'animation et consulter chiffres et détails.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="comencar">Démarrer en 4 étapes</h2>
+<ol class="steps">
+  <li>Ouvrez l'application. Par défaut, toute la période d'étude et toutes les espèces sont sélectionnées, avec la carte de tout le réseau.</li>
+  <li>Dans la chronologie en bas, <strong>faites glisser</strong> la souris sur une période riche en données (un été, par exemple) pour la sélectionner.</li>
+  <li>Dans l'en-tête, choisissez un <span class="ui">pas</span> de <span class="ui">6 heures</span> ou <span class="ui">1 jour</span>.</li>
+  <li>Appuyez sur <span class="ui">▶ Lecture</span>. Pour arrêter, appuyez de nouveau ou utilisez la touche <kbd>Espace</kbd>.</li>
+</ol>
+
+<h2 id="periode">Choisir la période</h2>
+<figure><img src="img/fr/cronologia.jpg" alt="Chronologie en bas avec des barres colorées par espèce et une période sélectionnée en jaune" width="1110" height="85"><figcaption>Chronologie : chaque colonne est un jour ; sa hauteur est le nombre d'individus détectés, aux couleurs de chaque espèce. Le fond gris indique le nombre de récepteurs actifs. Le cadre jaune est la période sélectionnée et la ligne blanche, le moment affiché sur la carte.</figcaption></figure>
+<h3>Dans la chronologie</h3>
+<table>
+  <thead><tr><th>Action</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td>Faire glisser</td><td>Sélectionne une nouvelle période, du point de départ au point où vous relâchez.</td></tr>
+    <tr><td>Clic dans la période</td><td>Place l'animation à ce jour.</td></tr>
+    <tr><td>Faire glisser la ligne blanche</td><td>Avance ou recule l'animation à la main, comme une barre de lecture vidéo.</td></tr>
+    <tr><td>Double clic</td><td>Resélectionne toute la période d'étude.</td></tr>
+  </tbody>
+</table>
+<h3>Dans l'en-tête</h3>
+<p>Saisissez les dates dans <span class="ui">du</span> et <span class="ui">au</span>, ou appuyez sur <span class="ui">Tout</span> pour sélectionner toute la période d'étude.</p>
+<div class="note">La période sélectionnée détermine aussi les chiffres du panneau, la légende des espèces, le rythme journalier et les couches d'utilisation et de flux par station.</div>
+
+<h2 id="reproduir">Lancer l'animation</h2>
+<figure><img src="img/fr/capcalera.jpg" alt="En-tête avec les dates de la période, le bouton Tout, le sélecteur de pas, le bouton Lecture, les boutons pas précédent et suivant et le curseur de vitesse" width="1440" height="50"><figcaption>En-tête : période à gauche et commandes de lecture à droite.</figcaption></figure>
+<table>
+  <thead><tr><th>Commande</th><th>Fonction</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">pas</span></td><td>Durée représentée par chaque pas de l'animation : 1 heure, 3 heures, 6 heures, 1 jour ou 1 semaine. Avec des pas courts, on voit les mouvements entre le jour et la nuit ; avec des pas longs, les tendances sur des mois ou des années.</td></tr>
+    <tr><td><span class="ui">▶ Lecture</span> / <span class="ui">❚❚ Pause</span></td><td>Lance ou arrête l'animation. Arrivée à la fin de la période, elle recommence.</td></tr>
+    <tr><td><span class="ui">◀</span> <span class="ui">▶</span></td><td>Un pas en arrière ou en avant (aussi avec les flèches <kbd>←</kbd> <kbd>→</kbd> du clavier).</td></tr>
+    <tr><td><span class="ui">vitesse</span></td><td>Nombre de pas par seconde. Vers la droite, plus rapide.</td></tr>
+  </tbody>
+</table>
+<div class="note">Lire six ans avec un pas d'1 jour prend plus de 20 minutes. Pour voir toute l'étude d'un coup, utilisez le pas d'1 semaine ; pour étudier un mois précis, sélectionnez-le et utilisez des pas de quelques heures.</div>
+<p>Avec des pas de moins d'un jour, la carte s'assombrit la nuit selon l'heure réelle du coucher et du lever du soleil. L'horloge affiche ☀ le jour, ◐ au crépuscule et ☾ la nuit.</p>
+
+<h2 id="mapa">Se déplacer sur la carte</h2>
+<table>
+  <thead><tr><th>Action</th><th>Comment</th></tr></thead>
+  <tbody>
+    <tr><td>Déplacer la carte</td><td>Cliquez et faites glisser.</td></tr>
+    <tr><td>Zoomer / dézoomer</td><td>Molette de la souris, ou boutons <span class="ui">+</span> et <span class="ui">−</span>.</td></tr>
+    <tr><td>Revenir à la vue initiale</td><td>Bouton <span class="ui">⌂</span>.</td></tr>
+    <tr><td>Aller à une zone</td><td>Dans le panneau, rubrique <span class="ui">Couches</span>, liste <span class="ui">Centrer la carte sur</span> (Banyuls, cap de Creus, Medes, Tarragone…).</td></tr>
+    <tr><td>Voir la fiche d'un poisson</td><td>Survolez le point avec la souris.</td></tr>
+    <tr><td>Suivre un seul poisson</td><td>Cliquez dessus. Pour les revoir tous, choisissez dans le panneau <span class="ui">Individu → Tous les sélectionnés</span>.</td></tr>
+    <tr><td>Voir qui est passé par un récepteur</td><td>Cliquez sur le carré du récepteur. L'information apparaît dans <span class="ui">Détail</span>, dans le panneau.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="simbols">Signification des symboles</h2>
+<figure><img src="img/fr/simbols.jpg" alt="Détail de la carte aux îles Medes avec des points de couleur, des traînées, des cercles vides, des récepteurs et la limite de la réserve" width="520" height="500" style="max-width:520px"><figcaption>Détail des îles Medes pendant l'animation.</figcaption></figure>
+<table>
+  <thead><tr><th>Symbole</th><th>Signification</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#f5e663" stroke="#0d1d2b"/></svg></span>Point de couleur</td><td>Un poisson détecté pendant ce pas de temps. La couleur indique l'espèce (voir la légende). Plus le point est grand, plus il y a de détections.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="16"><path d="M2 12 Q9 2 18 8" stroke="#f5e663" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></span>Traînée</td><td>Le chemin que le point vient de parcourir. Elle peut être allongée, raccourcie ou masquée.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#8a6b47" stroke-width="2.5"/></svg></span>Point blanc cerclé</td><td>Poisson en <strong>trajet</strong> : il n'a pas été détecté pendant un certain temps, puis est apparu sur un autre récepteur. Il avance de la dernière détection à la suivante. La ligne continue est la partie parcourue ; la ligne pointillée, celle qui reste.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="none" stroke="#f5e663" stroke-width="1.6"/></svg></span>Cercle vide</td><td>Dernière position connue d'un poisson qui n'est plus détecté depuis peu (jusqu'à 48 heures, ou deux pas si le pas est long).</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#1d3347" stroke="#fff"/></svg></span>Carré plein</td><td>Récepteur actif à ce moment.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="#6f8796"/></svg></span>Carré vide</td><td>Récepteur qui n'était pas installé à ce moment.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><path d="M7 1 L13 12 L1 12 Z" fill="#d9a21b" stroke="#5a4300"/></svg></span>Triangle doré</td><td>Récepteur installé sur un engin de pêche. Il n'apparaît que lorsqu'il est actif.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="14"><path d="M1 7 H21" stroke="#c9780c" stroke-width="2"/></svg></span>Ligne orange</td><td>Limite de la réserve marine (continue : réserve intégrale ; pointillée : zone de protection).</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#3f7d4e" opacity=".7"/></svg></span>Taches de couleur en mer</td><td>Habitats : posidonie, cymodocée, coralligène et fonds rocheux (voir la légende), là où une cartographie existe.</td></tr>
+  </tbody>
+</table>
+<p>Quand plusieurs poissons sont sur le même récepteur, les points sont légèrement écartés pour pouvoir être comptés, et ils bougent doucement autour du récepteur. Cet écart et ce mouvement ne sont pas des positions réelles : le récepteur sait seulement que le poisson est à proximité.</p>
+
+<h2 id="especies">Espèces et individus</h2>
+<figure style="max-width:330px"><img src="img/fr/tauler.jpg" alt="Panneau latéral avec la liste des espèces, le sélecteur d'individu, les chiffres de la période et les couches" width="330" height="850"><figcaption>Panneau latéral.</figcaption></figure>
+<table>
+  <thead><tr><th>Commande</th><th>Fonction</th></tr></thead>
+  <tbody>
+    <tr><td>Liste des espèces</td><td>Cochez ou décochez chaque espèce. Chaque ligne indique le nom scientifique, le nom commun, le code et le nombre d'individus (affichés / total).</td></tr>
+    <tr><td><span class="ui">Chercher une espèce ou un code…</span></td><td>Filtre la liste par nom scientifique, nom commun ou code (par exemple <em>denté</em> ou <em>DENDEN</em>).</td></tr>
+    <tr><td><span class="ui">Toutes</span> / <span class="ui">Aucune</span></td><td>Coche ou décoche toutes les espèces à la fois.</td></tr>
+    <tr><td><span class="ui">Heures min.</span></td><td>Masque les individus ayant très peu de détections (par défaut, moins de 5 heures), qui sont souvent de fausses détections. Mettez 1 pour tout voir.</td></tr>
+    <tr><td><span class="ui">Individu</span></td><td>N'affiche qu'un poisson. La liste indique la taille et les heures de détection.</td></tr>
+    <tr><td><span class="ui">Passés par</span></td><td>N'affiche que les poissons détectés dans une zone, par exemple Banyuls ou les récepteurs de pêcheurs. Utile pour voir d'où ils viennent et où ils vont.</td></tr>
+  </tbody>
+</table>
+<p>La légende de la carte, à gauche, n'affiche que les espèces présentes sur la période sélectionnée, avec le nombre d'individus de chacune.</p>
+
+<h2 id="capes">Couches et réglages</h2>
+<table>
+  <thead><tr><th>Couche</th><th>Ce qu'elle montre</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Traînées</span></td><td>Le sillage laissé par chaque point en mouvement.</td></tr>
+    <tr><td><span class="ui">Dernière position</span></td><td>Les cercles vides des poissons qui ne sont plus détectés depuis peu.</td></tr>
+    <tr><td><span class="ui">Trajet entre détections</span></td><td>Les poissons qui se déplacent d'un récepteur à un autre sans être détectés en chemin.</td></tr>
+    <tr><td><span class="ui">Flux entre stations</span></td><td>Des flèches entre récepteurs : plus elles sont épaisses, plus les poissons sélectionnés sont passés de l'un à l'autre pendant la période.</td></tr>
+    <tr><td><span class="ui">Utilisation par station</span></td><td>Un cercle par récepteur, proportionnel au temps total qu'y ont passé les poissons et divisé par espèce.</td></tr>
+    <tr><td><span class="ui">Habitats</span>, <span class="ui">Réserve marine</span></td><td>Fonds marins et limites de protection.</td></tr>
+    <tr><td><span class="ui">Récepteurs</span>, <span class="ui">Noms des stations</span></td><td>Les récepteurs, avec leur code et leur nom.</td></tr>
+    <tr><td><span class="ui">Jour / nuit</span></td><td>Assombrit la carte la nuit (uniquement avec des pas de moins d'un jour).</td></tr>
+  </tbody>
+</table>
+<h3>Réglages</h3>
+<table>
+  <thead><tr><th>Réglage</th><th>Fonction</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Longueur de traînée (s)</span></td><td>Nombre de secondes de mouvement dessinées par la traînée. 0 = pas de traînée.</td></tr>
+    <tr><td><span class="ui">Prolonger le trajet entre détections jusqu'à (jours)</span></td><td>Durée maximale sans détection pour que le trajet vers le récepteur suivant soit encore dessiné (de 1 à 365 jours). Au-delà, le poisson disparaît jusqu'à sa prochaine détection.</td></tr>
+    <tr><td><span class="ui">Mouvement autour du récepteur (m)</span></td><td>Amplitude du léger mouvement des points autour du récepteur. 0 = immobiles.</td></tr>
+    <tr><td><span class="ui">Centrer la carte sur</span></td><td>Amène la carte sur une zone du réseau.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="info">Chiffres, rythme journalier et détail</h2>
+<ul>
+  <li><strong>Sur la période</strong> : nombre d'individus, d'espèces et de détections des poissons sélectionnés pendant la période.</li>
+  <li><strong>Rythme journalier (heure locale)</strong> : à quelles heures de la journée les poissons sélectionnés sont le plus détectés. La bande sombre correspond à la nuit approximative. Utile pour comparer les espèces diurnes et nocturnes.</li>
+  <li><strong>Détail</strong> : fiche du poisson (taille, sexe, date et lieu de lâcher, type de marque, période de détection, heures et détections) ou du récepteur cliqué (habitat, profondeur, coordonnées et espèces qui y sont passées). Depuis la fiche d'un poisson, le bouton <span class="ui">Période de cet individu</span> sélectionne les dates où il a été détecté.</li>
+</ul>
+
+<h2 id="calcul">Méthode de calcul</h2>
+<ul>
+  <li><strong>Position du poisson.</strong> À chaque pas de temps, la position est le <em>centre d'activité</em> : la moyenne des coordonnées des récepteurs qui l'ont détecté, pondérée par le nombre de détections. Ce n'est pas une position GPS : le poisson se trouve quelque part à portée de ces récepteurs.</li>
+  <li><strong>Mouvement entre les pas.</strong> Entre deux positions successives, le point suit une courbe douce pour que l'animation soit facile à suivre.</li>
+  <li><strong>Trajet entre détections.</strong> Quand un poisson n'est plus détecté puis réapparaît sur un autre récepteur, le trajet dessiné est le chemin le plus court par la mer, à vitesse constante. Ce n'est pas la route réelle, qui est inconnue.</li>
+  <li><strong>Toujours en mer.</strong> Les positions qui, par le calcul de la moyenne, tombaient à terre (par exemple entre des récepteurs situés de part et d'autre d'un cap) ont été déplacées vers le point de mer le plus proche.</li>
+  <li><strong>Mouvement autour du récepteur.</strong> Il est décoratif, pour rendre l'animation plus lisible ; il ne provient pas des données.</li>
+  <li><strong>Détections exclues.</strong> Des détections isolées sur des réseaux lointains (Europe du Nord, Algarve), très probablement dues à des codes identiques, ont été écartées.</li>
+</ul>
+<div class="note">Si un poisson n'apparaît pas sur la carte, cela ne veut pas dire qu'il est absent : seulement qu'aucun récepteur actif ne l'a détecté à ce moment-là.</div>
+
+<h2 id="problemes">Problèmes fréquents</h2>
+<h3>Aucun poisson n'est visible</h3>
+<p>Vérifiez que des espèces sont cochées dans la liste, que la période contient des données (voir la chronologie), que <span class="ui">Individu</span> est sur <span class="ui">Tous les sélectionnés</span> et que <span class="ui">Passés par</span> est sur <span class="ui">N'importe quelle zone</span>. Si vous avez beaucoup zoomé, appuyez sur <span class="ui">⌂</span> pour revoir tout le réseau.</p>
+<h3>L'animation est trop lente ou trop rapide</h3>
+<p>Modifiez le <span class="ui">pas</span> et la <span class="ui">vitesse</span>. Pour de longues périodes, pas d'1 semaine ; pour quelques jours, pas d'1 ou 3 heures.</p>
+<h3>Il y a trop de points et on ne voit rien</h3>
+<p>Appuyez sur <span class="ui">Aucune</span> et cochez seulement une ou deux espèces, ou zoomez sur une zone.</p>
+<h3>La page met du temps à se charger</h3>
+<p>L'application contient environ 900 000 heures de données et peut mettre quelques secondes à se charger pendant que s'affiche « Chargement des détections… ». Avec une connexion lente, patientez un peu.</p>
+<h3>Sur mobile, tout est petit</h3>
+<p>L'application fonctionne, mais elle est conçue pour des écrans d'ordinateur. Sur mobile, le panneau se place sous la carte.</p>
+
+<footer>
+  <img src="img/logo.jpg" alt="RESMED+ · Interreg POCTEFA · Cofinancé par l'Union européenne" width="220" height="65">
+  <span>Projet RESMED+, cofinancé par l'Union européenne dans le cadre du programme Interreg POCTEFA.</span>
+</footer>
+</main>
+</div>
+</body>
+</html>

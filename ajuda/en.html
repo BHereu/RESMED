@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · RESMED+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* guia d'ús: columna de lectura amb índex lateral fix a pantalla ampla */
+  --deep:#0d1d2b; --panel:#172f43; --ink:#e7eef3; --muted:#9fb3c2; --line:#2a4660; --accent:#f2b84b; --sea:#bcdcec;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16.5px/1.6 var(--body)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:230px 1fr;gap:40px}
+nav{position:sticky;top:20px;align-self:start;font-size:14px}
+nav .home{font:600 26px/1 var(--display);text-decoration:none;color:var(--ink);display:block;margin-bottom:14px}
+nav .home span{color:var(--accent)}
+nav .langs{display:flex;gap:4px;margin:-4px 0 14px}
+nav .langs a{font:600 12px var(--body);letter-spacing:.04em;padding:2px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);text-decoration:none}
+nav .langs a[aria-current]{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;border-left:1px solid var(--line)}
+nav li a{display:block;padding:2px 0 2px 12px;color:var(--muted);text-decoration:none}
+nav li a:hover{color:var(--ink)}
+nav .apps{display:grid;gap:6px;margin-top:18px}
+nav .apps a{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;text-decoration:none;color:var(--ink);font-weight:500}
+nav .apps a:hover{border-color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1{font:600 clamp(36px,5vw,50px)/1.05 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 30px/1.1 var(--display);margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font:600 20px/1.2 var(--display);letter-spacing:.02em;margin:26px 0 6px;color:var(--accent)}
+p,li{max-width:68ch}
+.lead{font-size:18.5px;color:var(--muted)}
+figure{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.kbd,kbd{font:500 13px ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ui{font-weight:600;color:#fff;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 13px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td:first-child{white-space:nowrap}
+.sym{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;margin:16px 0;font-size:15.5px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1b1608;font:600 15px/26px var(--display);text-align:center}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{height:64px;width:auto;background:#fff;border-radius:6px;padding:5px 8px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}nav ol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <a class="home" href="../index.html#en">RESMED<span>+</span></a>
+  <div class="langs"><a href="index.html" lang="ca">CA</a><a href="fr.html" lang="fr">FR</a><a href="en.html" aria-current="page">EN</a><a href="es.html" lang="es">ES</a></div>
+  <ol>
+    <li><a href="#que-es">What it is</a></li>
+    <li><a href="#primer-cop">Overview</a></li>
+    <li><a href="#comencar">Get started in 4 steps</a></li>
+    <li><a href="#periode">Choosing the period</a></li>
+    <li><a href="#reproduir">Playing the animation</a></li>
+    <li><a href="#mapa">Moving around the map</a></li>
+    <li><a href="#simbols">What each symbol means</a></li>
+    <li><a href="#especies">Species and individuals</a></li>
+    <li><a href="#capes">Layers and settings</a></li>
+    <li><a href="#info">Figures, daily pattern and details</a></li>
+    <li><a href="#calcul">How it was calculated</a></li>
+    <li><a href="#problemes">Troubleshooting</a></li>
+  </ol>
+  <div class="apps"><a href="../index.html#en">Open the application →</a></div>
+</nav>
+
+<main>
+<h1>How the RESMED+ movement map works</h1>
+<p class="lead">This guide explains how to use the fish movement application of the RESMED+ project: what the map shows, how to choose species and dates, and how to play the animation.</p>
+
+<h2 id="que-es">What it is</h2>
+<p>The fish in this study carry an acoustic tag that emits a coded signal. When a fish swims near an underwater receiver (within a few hundred metres), the receiver records its code and the time. From these detections, the application reconstructs where each fish was over time and shows it as an animation on the map.</p>
+<p>The <a href="../index.html#en">application</a> covers the whole receiver network, from the Ebro Delta to Marseille: the RESMED receivers (including those around the Medes Islands, Montgrí and the Bay of Pals), those of the partner networks ConnectMed and MigraToEbre, and receivers fitted to fishing gear. In total, 506 individuals of 43 species and 626 receivers, from August 2020 to September 2026.</p>
+<p>There is nothing to install: it works in any up-to-date browser, better on a computer than on a phone.</p>
+
+<h2 id="primer-cop">Overview</h2>
+<figure><img src="img/en/general.jpg" alt="Full screen of the application: header with dates and playback at the top, map in the centre, timeline at the bottom and control panel on the right" width="1200" height="750"><figcaption>The screen has four areas: header, map, timeline and side panel.</figcaption></figure>
+<table>
+  <thead><tr><th>Area</th><th>What it is for</th></tr></thead>
+  <tbody>
+    <tr><td>Header (top)</td><td>Choose the dates (<span class="ui">Period</span>) and control the animation (<span class="ui">Playback</span>). Below the title you can switch language (<span class="ui">CA</span> · <span class="ui">FR</span> · <span class="ui">EN</span> · <span class="ui">ES</span>); the yellow <span class="ui">?</span> button opens this guide.</td></tr>
+    <tr><td>Map (centre)</td><td>The fish move between receivers. Top left: the date and time being shown; below it, the species legend; top right, the logo and zoom buttons.</td></tr>
+    <tr><td>Timeline (bottom)</td><td>How many individuals were detected each day throughout the study. Use it to see when there are data and to choose periods.</td></tr>
+    <tr><td>Panel (right)</td><td>Choose species and individuals, switch layers on and off, adjust the animation and read figures and details.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="comencar">Get started in 4 steps</h2>
+<ol class="steps">
+  <li>Open the application. By default the whole study period and all species are selected, with the map of the whole network.</li>
+  <li>On the timeline at the bottom, <strong>drag</strong> the mouse across a stretch with plenty of data (a summer, for example) to select it.</li>
+  <li>In the header, choose a <span class="ui">step</span> of <span class="ui">6 hours</span> or <span class="ui">1 day</span>.</li>
+  <li>Press <span class="ui">▶ Play</span>. To stop, press it again or use the <kbd>Space</kbd> key.</li>
+</ol>
+
+<h2 id="periode">Choosing the period</h2>
+<figure><img src="img/en/cronologia.jpg" alt="Timeline at the bottom with bars coloured by species and a stretch selected in yellow" width="1110" height="85"><figcaption>Timeline: each column is one day; its height is the number of individuals detected, in the colours of each species. The grey background shows how many receivers were active. The yellow box is the selected period and the white line, the moment shown on the map.</figcaption></figure>
+<h3>On the timeline</h3>
+<table>
+  <thead><tr><th>Action</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>Drag</td><td>Selects a new period, from where you start to where you let go.</td></tr>
+    <tr><td>Click inside the period</td><td>Moves the animation to that day.</td></tr>
+    <tr><td>Drag the white line</td><td>Moves the animation forwards or backwards by hand, like a video scrubber.</td></tr>
+    <tr><td>Double-click</td><td>Selects the whole study period again.</td></tr>
+  </tbody>
+</table>
+<h3>In the header</h3>
+<p>Type the dates in <span class="ui">from</span> and <span class="ui">to</span>, or press <span class="ui">All</span> to select the whole study period.</p>
+<div class="note">The selected period also sets the figures in the panel, the species legend, the daily pattern and the use and flow layers.</div>
+
+<h2 id="reproduir">Playing the animation</h2>
+<figure><img src="img/en/capcalera.jpg" alt="Header with the period dates, the All button, the step selector, the Play button, the step back and forward buttons and the speed slider" width="1440" height="50"><figcaption>Header: period on the left and playback controls on the right.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">step</span></td><td>How much time each step of the animation represents: 1 hour, 3 hours, 6 hours, 1 day or 1 week. Short steps show day–night movements; long steps show trends over months or years.</td></tr>
+    <tr><td><span class="ui">▶ Play</span> / <span class="ui">❚❚ Pause</span></td><td>Starts or stops the animation. When it reaches the end of the period, it starts again.</td></tr>
+    <tr><td><span class="ui">◀</span> <span class="ui">▶</span></td><td>One step back or forward (also with the <kbd>←</kbd> <kbd>→</kbd> arrow keys).</td></tr>
+    <tr><td><span class="ui">speed</span></td><td>Steps per second. Further right is faster.</td></tr>
+  </tbody>
+</table>
+<div class="note">Playing six years with a 1-day step takes more than 20 minutes. To see the whole study at once, use the 1-week step; to look at a particular month, select it and use steps of a few hours.</div>
+<p>With steps shorter than a day, the map darkens at night according to the actual times of sunset and sunrise. The clock shows ☀ by day, ◐ at twilight and ☾ at night.</p>
+
+<h2 id="mapa">Moving around the map</h2>
+<table>
+  <thead><tr><th>Action</th><th>How</th></tr></thead>
+  <tbody>
+    <tr><td>Pan the map</td><td>Click and drag.</td></tr>
+    <tr><td>Zoom in / out</td><td>Mouse wheel, or the <span class="ui">+</span> and <span class="ui">−</span> buttons.</td></tr>
+    <tr><td>Back to the initial view</td><td>The <span class="ui">⌂</span> button.</td></tr>
+    <tr><td>Go to an area</td><td>In the panel, under <span class="ui">Layers</span>, the <span class="ui">Centre map on</span> drop-down (Banyuls, Cap de Creus, Medes, Tarragona…).</td></tr>
+    <tr><td>See a fish's details</td><td>Hover the mouse over the dot.</td></tr>
+    <tr><td>Follow a single fish</td><td>Click it. To see them all again, choose <span class="ui">Individual → All selected</span> in the panel.</td></tr>
+    <tr><td>See which fish visited a receiver</td><td>Click the receiver's square. The information appears under <span class="ui">Details</span> in the panel.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="simbols">What each symbol means</h2>
+<figure><img src="img/en/simbols.jpg" alt="Close-up of the map at the Medes Islands with coloured dots, trails, empty circles, receivers and the reserve boundary" width="520" height="500" style="max-width:520px"><figcaption>Close-up of the Medes Islands during the animation.</figcaption></figure>
+<table>
+  <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#f5e663" stroke="#0d1d2b"/></svg></span>Coloured dot</td><td>A fish detected in this time step. The colour is the species (see the legend). The bigger the dot, the more detections.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="16"><path d="M2 12 Q9 2 18 8" stroke="#f5e663" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></span>Trail</td><td>The path the dot has just followed. It can be lengthened, shortened or hidden.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#8a6b47" stroke-width="2.5"/></svg></span>White dot with a coloured ring</td><td>A fish <strong>on a path</strong>: it went undetected for a while and then appeared at another receiver. It moves from the last detection to the next. The solid line is the part already covered; the dashed line, the part still to go.</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="none" stroke="#f5e663" stroke-width="1.6"/></svg></span>Empty circle</td><td>Last known position of a fish that has recently stopped being detected (up to 48 hours, or two steps if the step is long).</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="#1d3347" stroke="#fff"/></svg></span>Filled square</td><td>Receiver active at this moment.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="#6f8796"/></svg></span>Empty square</td><td>Receiver not deployed at this moment.</td></tr>
+    <tr><td><span class="sym"><svg width="14" height="14"><path d="M7 1 L13 12 L1 12 Z" fill="#d9a21b" stroke="#5a4300"/></svg></span>Gold triangle</td><td>Receiver fitted to fishing gear. It only appears while active.</td></tr>
+    <tr><td><span class="sym"><svg width="22" height="14"><path d="M1 7 H21" stroke="#c9780c" stroke-width="2"/></svg></span>Orange line</td><td>Marine reserve boundary (solid: no-take zone; dashed: buffer zone).</td></tr>
+    <tr><td><span class="sym"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#3f7d4e" opacity=".7"/></svg></span>Coloured patches at sea</td><td>Habitats: Posidonia, Cymodocea, coralligenous and rocky bottom (see the legend), where mapping is available.</td></tr>
+  </tbody>
+</table>
+<p>When several fish are at the same receiver, the dots are spread out slightly so they can be counted, and they move gently around the receiver. This spacing and movement are not real positions: the receiver only knows that the fish is nearby.</p>
+
+<h2 id="especies">Species and individuals</h2>
+<figure style="max-width:330px"><img src="img/en/tauler.jpg" alt="Side panel with the species list, the individual selector, the period figures and the layers" width="330" height="850"><figcaption>Side panel.</figcaption></figure>
+<table>
+  <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Species list</td><td>Tick or untick each species. Each row shows the scientific name, the common name, the code and the number of individuals (shown / total).</td></tr>
+    <tr><td><span class="ui">Search species or code…</span></td><td>Filters the list by scientific name, common name or code (for example <em>dentex</em> or <em>DENDEN</em>).</td></tr>
+    <tr><td><span class="ui">All</span> / <span class="ui">None</span></td><td>Ticks or unticks all species at once.</td></tr>
+    <tr><td><span class="ui">Min. hours</span></td><td>Hides individuals with very few detections (by default, fewer than 5 hours), which are often false detections. Set it to 1 to see everything.</td></tr>
+    <tr><td><span class="ui">Individual</span></td><td>Shows a single fish. The list includes its length and hours detected.</td></tr>
+    <tr><td><span class="ui">Visited</span></td><td>Shows only fish detected in a given area, for example Banyuls or the fishers' receivers. Useful to see where they come from and where they go.</td></tr>
+  </tbody>
+</table>
+<p>The map legend, on the left, lists only the species present in the selected period, with the number of individuals of each.</p>
+
+<h2 id="capes">Layers and settings</h2>
+<table>
+  <thead><tr><th>Layer</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Trails</span></td><td>The wake left by each moving dot.</td></tr>
+    <tr><td><span class="ui">Last position</span></td><td>The empty circles of fish that have recently stopped being detected.</td></tr>
+    <tr><td><span class="ui">Path between detections</span></td><td>Fish moving from one receiver to another without being detected on the way.</td></tr>
+    <tr><td><span class="ui">Flows between stations</span></td><td>Arrows between receivers: the thicker the arrow, the more often the selected fish moved from one to the other during the period.</td></tr>
+    <tr><td><span class="ui">Use per station</span></td><td>One circle per receiver, sized by the total time the fish spent there and split by species.</td></tr>
+    <tr><td><span class="ui">Habitats</span>, <span class="ui">Marine reserve</span></td><td>Seabed types and protection boundaries.</td></tr>
+    <tr><td><span class="ui">Receivers</span>, <span class="ui">Station names</span></td><td>The receivers, with their code and name.</td></tr>
+    <tr><td><span class="ui">Day / night</span></td><td>Darkens the map at night (only with steps shorter than a day).</td></tr>
+  </tbody>
+</table>
+<h3>Settings</h3>
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ui">Trail length (s)</span></td><td>How many seconds of movement the trail shows. 0 = no trail.</td></tr>
+    <tr><td><span class="ui">Extend path between detections up to (days)</span></td><td>Maximum time without detection for the path to the next receiver to still be drawn (1 to 365 days). Beyond that, the fish disappears until it is detected again.</td></tr>
+    <tr><td><span class="ui">Movement around receiver (m)</span></td><td>Size of the gentle movement of the dots around the receiver. 0 = still.</td></tr>
+    <tr><td><span class="ui">Centre map on</span></td><td>Takes the map to an area of the network.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="info">Figures, daily pattern and details</h2>
+<ul>
+  <li><strong>In this period</strong>: number of individuals, species and detections of the selected fish within the period.</li>
+  <li><strong>Daily pattern (local time)</strong>: at what times of day the selected fish are detected most. The dark band is the approximate night. Useful for comparing diurnal and nocturnal species.</li>
+  <li><strong>Details</strong>: the card of the fish (length, sex, release date and place, tag type, detection period, hours and detections) or of the receiver you clicked (habitat, depth, coordinates and species that visited it). From a fish's card, the <span class="ui">This individual's period</span> button selects the dates when it was detected.</li>
+</ul>
+
+<h2 id="calcul">How it was calculated</h2>
+<ul>
+  <li><strong>Fish position.</strong> At each time step, the position is the <em>centre of activity</em>: the mean of the coordinates of the receivers that detected the fish, weighted by the number of detections. It is not a GPS position: the fish is somewhere within range of those receivers.</li>
+  <li><strong>Movement between steps.</strong> Between two consecutive positions, the dot follows a smooth curve so the animation is easy to follow.</li>
+  <li><strong>Path between detections.</strong> When a fish stops being detected and reappears at another receiver, the path drawn is the shortest route by sea, at constant speed. It is not the real route, which is unknown.</li>
+  <li><strong>Always at sea.</strong> Positions that, by averaging, fell on land (for example, between receivers on either side of a headland) have been moved to the nearest point at sea.</li>
+  <li><strong>Movement around the receiver.</strong> It is decorative, to make the animation easier to read; it does not come from the data.</li>
+  <li><strong>Excluded detections.</strong> Isolated detections in distant networks (northern Europe, Algarve), most likely due to matching codes, have been discarded.</li>
+</ul>
+<div class="note">If a fish does not appear on the map, it does not mean it is not there: only that no active receiver detected it at that moment.</div>
+
+<h2 id="problemes">Troubleshooting</h2>
+<h3>No fish are visible</h3>
+<p>Check that some species are ticked in the list, that the period has data (look at the timeline), that <span class="ui">Individual</span> is set to <span class="ui">All selected</span> and that <span class="ui">Visited</span> is set to <span class="ui">Any area</span>. If you have zoomed in a lot, press <span class="ui">⌂</span> to see the whole network again.</p>
+<h3>The animation is too slow or too fast</h3>
+<p>Change the <span class="ui">step</span> and the <span class="ui">speed</span>. For long periods, use a 1-week step; for a few days, a 1- or 3-hour step.</p>
+<h3>There are too many dots to see anything</h3>
+<p>Press <span class="ui">None</span> and tick just one or two species, or zoom in on an area.</p>
+<h3>The page is slow to load</h3>
+<p>The application holds about 900,000 hours of data and may take a few seconds while "Loading detections…" is shown. On a slow connection, please wait a little.</p>
+<h3>Everything looks small on my phone</h3>
+<p>It works, but it is designed for computer screens. On a phone, the panel sits below the map.</p>
+
+<footer>
+  <img src="img/logo.jpg" alt="RESMED+ · Interreg POCTEFA · Co-funded by the European Union" width="220" height="65">
+  <span>RESMED+ project, co-funded by the European Union through the Interreg POCTEFA programme.</span>
+</footer>
+</main>
+</div>
+</body>
+</html>

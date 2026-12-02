@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESMED+ · Moviment de peixos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: mapa a l'esquerra, cronologia a sota, tauler de control a la dreta */
+  --sea:#bcdcec; --sea-deep:#0d1d2b; --land:#d9cfb6; --panel:#172f43; --ink:#e7eef3; --muted:#93a8b8;
+  --line:#2a4660; --accent:#f2b84b; --ok:#6fcf97; --off:#5b6f80;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--sea-deep);color:var(--ink);font:14px/1.4 var(--body);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--sea-deep)}
+.brand{display:grid;gap:2px;padding-right:12px;margin-right:auto}
+h1{font:600 19px/1 var(--display);letter-spacing:.02em;margin:0;text-wrap:balance}
+.brand p{margin:0;font-size:11.5px;color:var(--muted)}
+.ctrl{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:0 12px;border-left:1px solid var(--line)}
+.ctrl:last-child{padding-right:0}
+.ctrl .gl{font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+label{color:var(--muted);font-size:12px}
+input[type=date],select,input[type=number]{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 6px;font:13px var(--body)}
+input[type=number]{width:58px}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 10px;font:500 13px var(--body);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#1b1608;border-color:var(--accent);min-width:78px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input[type=range]{accent-color:var(--accent);width:80px}
+main{display:grid;grid-template-columns:1fr 330px;grid-template-rows:1fr 86px;min-height:0}
+#mapwrap{position:relative;background:var(--sea);min-height:0;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#map.drag{cursor:grabbing}
+#clock{position:absolute;left:14px;top:12px;pointer-events:none;display:grid;gap:2px}
+#clock .t{font:500 26px/1 var(--mono);font-variant-numeric:tabular-nums;color:#13283a;text-shadow:0 1px 0 #ffffff80}
+#clock .s{color:#33506a;font-size:12px}
+#legend{position:absolute;left:12px;top:68px;bottom:44px;width:178px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink);background:#0d1d2bd9;padding:8px 10px;border-radius:6px;overflow-y:auto;scrollbar-width:thin}
+#legend:empty{display:none}
+#legend h3{font:600 11.5px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0 3px}
+#legend h3+h3,#legend .gap{margin-top:8px}
+#legend .li{display:grid;grid-template-columns:11px 1fr auto;align-items:center;gap:7px;line-height:1.15;padding:1px 0}
+#legend .li em{display:block;font-size:10.5px;color:var(--muted)}
+#legend .li b{font:400 11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+#legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+#legend .hab i{border-radius:2px;opacity:.75}
+#legend{bottom:auto;max-height:calc(100% - 112px)}
+#tip{position:absolute;pointer-events:none;background:#0d1d2bf0;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:12px;display:none;max-width:260px;z-index:5}
+#tip b{font-weight:600}
+#logo{position:absolute;right:12px;top:12px;background:#ffffff;border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px #0d1d2b55;line-height:0;z-index:3}
+#logo img{height:80px;width:auto;display:block}
+#zoom{position:absolute;right:12px;top:116px;display:grid;gap:4px}
+#zonebox{position:absolute;right:12px;top:78px;display:flex;align-items:center;gap:6px;background:#0d1d2bd9;padding:4px 6px 4px 10px;border-radius:6px}
+#zonebox label{color:var(--ink)}
+#zoom button{width:30px;padding:3px 0;background:#ffffffd9;color:#13283a;border-color:#8fb3c7}
+#timeline{grid-column:1;position:relative;border-top:1px solid var(--line);background:var(--sea-deep)}
+#tl{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+aside{grid-row:1/3;grid-column:2;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:16px}
+aside h2{font:600 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#sp-search{width:100%;background:var(--sea-deep);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:5px 8px;font:13px var(--body);margin-bottom:6px}
+#splist{display:grid;gap:1px;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;background:var(--sea-deep)}
+.sp{display:grid;grid-template-columns:16px 12px 1fr auto;align-items:center;gap:7px;padding:4px 8px;cursor:pointer;background:var(--panel)}
+.sp:hover{background:#1d3a52}
+.sp.dim{opacity:.45}
+.sp input{margin:0;accent-color:var(--accent)}
+.sp .sw{width:12px;height:12px;border-radius:50%}
+.sp .nm{line-height:1.15}
+.sp .nm em{display:block;font-size:12.5px}
+.sp .nm span{font-size:11px;color:var(--muted)}
+.sp .ct{font:12px var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer}
+.chk input{accent-color:var(--accent);margin:0}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:var(--sea-deep);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.stat b{display:block;font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+#diel{width:100%;height:96px;display:block}
+#detail{font-size:13px;line-height:1.45}
+#detail .k{color:var(--muted)}
+#detail table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+#detail td{padding:2px 0;border-bottom:1px solid var(--line)}
+#detail td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{font-size:11.5px;color:var(--muted);line-height:1.45}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--sea-deep);z-index:20;font:500 16px var(--body);color:var(--muted)}
+@media (max-width:820px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;grid-template-rows:60vh 86px auto}
+  aside{grid-row:auto;grid-column:1;border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand .home{color:var(--accent)}
+.brand a.home:hover{text-decoration:underline}
+header a.help{margin-left:6px;vertical-align:2px;width:22px!important;height:22px!important;font-size:14px!important;color:#1b1608;background:var(--accent);text-decoration:none;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;font:600 16px var(--body)}
+header a.help:hover{border-color:var(--accent)}
+.langs{display:inline-flex;gap:2px;margin-left:8px;vertical-align:1px}
+.langs button{padding:0 5px;font:600 10.5px var(--body);letter-spacing:.04em;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:3px;line-height:15px}
+.langs button[aria-pressed="true"]{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+@media (max-width:1480px){.ctrl .gl{display:none}.ctrl{padding:0 9px}}
+</style>
+</head>
+<body>
+<div id="loading" data-i18n="loading">Carregant deteccions…</div>
+<header>
+  <div class="brand" data-i18n-title="brandtip"><h1><span class="home">RESMED+</span> · <span data-i18n="h1">Moviment de peixos</span> <a class="help" id="helplink" href="ajuda/index.html" data-i18n-title="help" data-i18n-aria="help">?</a></h1><p><span data-i18n="sub">Delta de l'Ebre – Marsella</span> <span class="langs" role="group" aria-label="Idioma / Langue / Language / Idioma"><button type="button" data-lang="ca">CA</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></span></p></div>
+  <div class="ctrl">
+    <span class="gl" data-i18n="g_period">Període</span>
+    <label for="d0" data-i18n="from">des de</label><input type="date" id="d0">
+    <label for="d1" data-i18n="to">fins a</label><input type="date" id="d1">
+    <button id="fullrange" type="button" data-i18n-title="alltip" data-i18n="all">Tot</button>
+  </div>
+  <div class="ctrl">
+    <span class="gl" data-i18n="g_play">Reproducció</span>
+    <label for="step" data-i18n="step">pas</label>
+    <select id="step"><option value="1" data-i18n="h1o">1 hora</option><option value="3" data-i18n="h3o">3 hores</option><option value="6" data-i18n="h6o">6 hores</option><option value="24" selected data-i18n="d1o">1 dia</option><option value="168" data-i18n="w1o">1 setmana</option></select>
+    <button id="play" class="primary" type="button">▶ Reprodueix</button>
+    <button id="back" type="button" data-i18n-title="back">◀︎</button>
+    <button id="fwd" type="button" data-i18n-title="fwd">▶︎</button>
+    <label for="speed" data-i18n="speed">velocitat</label><input type="range" id="speed" min="1" max="30" value="4" data-i18n-title="speedtip">
+  </div>
+</header>
+<main>
+  <div id="mapwrap">
+    <canvas id="map"></canvas>
+    <div id="clock"><div class="t" id="ct">–</div><div class="s" id="cs"></div></div>
+    <div id="logo"><img src="data:image/jpeg;base64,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" alt="RESMED+ · Interreg POCTEFA · Cofinançat per la Unió Europea"></div>
+    <div id="zoom"><button id="zin" type="button" data-i18n-aria="zin" data-i18n-title="zin">+</button><button id="zout" type="button" data-i18n-aria="zout" data-i18n-title="zout">−</button><button id="zres" type="button" data-i18n-aria="zres" data-i18n-title="zres">⌂</button></div>
+    <div id="legend"></div>
+    <div id="tip"></div>
+  </div>
+  <div id="timeline"><canvas id="tl"></canvas></div>
+  <aside>
+    <section>
+      <h2 data-i18n="species">Espècies</h2>
+      <input id="sp-search" type="search" data-i18n-ph="search" data-i18n-aria="searcha">
+      <div class="row" style="margin-bottom:6px">
+        <button id="sp-all" type="button" data-i18n="spall">Totes</button><button id="sp-none" type="button" data-i18n="spnone">Cap</button>
+        <label for="minh" style="margin-left:auto" data-i18n="minh">Mín. hores detectat</label><input type="number" id="minh" min="1" value="5">
+      </div>
+      <div id="splist"></div>
+      <div class="row" style="margin-top:8px">
+        <label for="fishsel" data-i18n="indiv">Individu</label>
+        <select id="fishsel" style="flex:1;min-width:0"><option value="">Tots els seleccionats</option></select>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label for="zonefil" data-i18n="zonefil">Han passat per</label>
+        <select id="zonefil" style="flex:1;min-width:0"><option value="" data-i18n="anyzone">Qualsevol zona</option></select>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="inperiod">Al període</h2>
+      <div class="stats">
+        <div class="stat"><b id="s-fish">–</b><span data-i18n="n_ind">individus</span></div>
+        <div class="stat"><b id="s-sp">–</b><span data-i18n="n_sp">espècies</span></div>
+        <div class="stat"><b id="s-det">–</b><span data-i18n="n_det">deteccions</span></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="layers">Capes</h2>
+      <div class="row" style="margin-bottom:8px">
+        <label for="zonego" data-i18n="zonego">Centra el mapa a</label>
+        <select id="zonego" style="flex:1;min-width:0"><option value="" data-i18n="wholenet">Tota la xarxa</option></select>
+      </div>
+      <div class="layers">
+        <label class="chk"><input type="checkbox" id="L-trail" checked><span data-i18n="L-trail">Cues</span></label>
+        <label class="chk"><input type="checkbox" id="L-ghost" checked><span data-i18n="L-ghost">Última posició</span></label>
+        <label class="chk"><input type="checkbox" id="L-transit" checked><span data-i18n="L-transit">Recorregut entre deteccions</span></label>
+        <label class="chk"><input type="checkbox" id="L-flow"><span data-i18n="L-flow">Fluxos entre estacions</span></label>
+        <label class="chk"><input type="checkbox" id="L-use"><span data-i18n="L-use">Ús per estació</span></label>
+        <label class="chk"><input type="checkbox" id="L-hab" checked><span data-i18n="L-hab">Hàbitats</span></label>
+        <label class="chk"><input type="checkbox" id="L-mpa" checked><span data-i18n="L-mpa">Reserva marina</span></label>
+        <label class="chk"><input type="checkbox" id="L-rec" checked><span data-i18n="L-rec">Receptors</span></label>
+        <label class="chk"><input type="checkbox" id="L-lab"><span data-i18n="L-lab">Noms estacions</span></label>
+        <label class="chk"><input type="checkbox" id="L-night" checked><span data-i18n="L-night">Dia / nit</span></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label for="trail" data-i18n="trail">Llargada cua (s)</label><input type="number" id="trail" min="0" max="6" step="0.2" value="1.2">
+        <label for="gapd" data-i18n="gapd">Allarga el recorregut entre deteccions fins a (dies)</label><input type="number" id="gapd" min="1" max="365" value="10">
+        <label for="wander" data-i18n="wander">Moviment al voltant del receptor (m)</label><input type="number" id="wander" min="0" max="400" step="10" value="90">
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="diel">Patró diari (hora local)</h2>
+      <canvas id="diel"></canvas>
+      <div class="note" data-i18n="dielnote"></div>
+    </section>
+    <section>
+      <h2 data-i18n="detail">Detall</h2>
+      <div id="detail" class="note"></div>
+    </section>
+    <section class="note" data-i18n="foot"></section>
+  </aside>
+</main>
+<script src="data_meta.js"></script>
+<script src="data_tracks_1.js"></script>
+<script src="data_tracks_2.js"></script>
+<script src="data_tracks_3.js"></script>
+<script src="data_tracks_4.js"></script>
+<script src="data_tracks_5.js"></script>
+<script src="data_tracks_6.js"></script>
+<script>
+"use strict";
+const H=3600e3;
+const I18N={"ca": {"title": "RESMED+ · Moviment de peixos", "h1": "Moviment de peixos", "sub": "Delta de l'Ebre – Marsella", "brandtip": "Xarxa sencera: del Delta de l'Ebre a Marsella, amb ConnectMed, MigraToEbre i receptors de pescadors", "help": "Guia d'ús: com funciona aquesta aplicació", "loading": "Carregant deteccions…", "loaderr": "No s'han pogut carregar les dades: ", "g_period": "Període", "from": "des de", "to": "fins a", "all": "Tot", "alltip": "Selecciona tot el període d'estudi", "g_play": "Reproducció", "step": "pas", "h1o": "1 hora", "h3o": "3 hores", "h6o": "6 hores", "d1o": "1 dia", "w1o": "1 setmana", "play": "▶ Reprodueix", "pause": "❚❚ Pausa", "back": "Pas enrere", "fwd": "Pas endavant", "speed": "velocitat", "speedtip": "Passos per segon", "zin": "Apropa", "zout": "Allunya", "zres": "Vista inicial", "species": "Espècies", "search": "Cerca espècie o codi…", "searcha": "Cerca espècie", "spall": "Totes", "spnone": "Cap", "minh": "Mín. hores detectat", "indiv": "Individu", "allsel": "Tots els seleccionats", "zonefil": "Han passat per", "anyzone": "Qualsevol zona", "inperiod": "Al període", "n_ind": "individus", "n_sp": "espècies", "n_det": "deteccions", "layers": "Capes", "zonego": "Centra el mapa a", "wholenet": "Tota la xarxa", "L-trail": "Cues", "L-ghost": "Última posició", "L-transit": "Recorregut entre deteccions", "L-flow": "Fluxos entre estacions", "L-use": "Ús per estació", "L-hab": "Hàbitats", "L-mpa": "Reserva marina", "L-rec": "Receptors", "L-lab": "Noms estacions", "L-night": "Dia / nit", "trail": "Llargada cua (s)", "gapd": "Allarga el recorregut entre deteccions fins a (dies)", "wander": "Moviment al voltant del receptor (m)", "diel": "Patró diari (hora local)", "dielnote": "Hores-peix detectades per hora del dia al període. Franja fosca: nit aproximada.", "detail": "Detall", "detailnote": "Passa el ratolí per sobre d'un peix al mapa, o clica una estació per veure qui hi ha passat durant el període.", "foot": "Posició = centre d'activitat (mitjana de les coordenades dels receptors ponderada pel nombre de deteccions) en cada pas de temps. Els peixos que coincideixen en un mateix receptor es separen lleugerament perquè es puguin comptar. Quan un peix desapareix d'un receptor i torna a aparèixer en un altre dins del límit de dies indicat, el punt blanc mostra el recorregut interpolat (no el camí real). Els triangles daurats són receptors de pescadors. Dades: xarxa RESMED i xarxes col·laboradores a la Mediterrània nord-occidental.", "fishers": "Receptors de pescadors", "zn_CONNECT-MED": "França (ConnectMed)", "zn_MIGRATOEBRE": "Delta de l'Ebre (MigraToEbre)", "zn_BTN-IMEDEA": "Balears (BTN-IMEDEA)", "zn_Cote sableuse Fr": "Costa sorrenca (França)", "zn_Montgri": "Montgrí i Medes", "cttip": "individus amb ≥ {h} h detectats", "livestep": "{n} individus detectats en aquest pas", "day": "dia", "days": "dies", "lg_sp": "Espècies al període", "lg_hab": "Hàbitats", "hab_Posidonia": "Posidònia", "hab_Cymodocea": "Cimodòcia", "hab_Coralligenous": "Coral·ligen", "hab_Rocky bottoms": "Fons rocós", "tr_still": "Sense detectar {d} (entre dues deteccions a {s})", "tr_move": "Recorregut {a} → {b} · {km} km en {d} sense detectar", "detstep": "deteccions en aquest pas", "lastdet": "Última detecció: ", "nohab": "hàbitat no indicat", "f_len": "Talla", "f_sex": "Sexe", "f_rel": "Alliberament", "f_tag": "Marca", "f_proj": "Projecte", "f_span": "Període detectat", "f_hours": "Hores detectat", "f_det": "Deteccions", "f_fit": "Període d'aquest individu", "st_n": "{n} individus al període (hores-peix per espècie):", "st_none": "Cap detecció de la selecció", "tl_axis": "individus/dia", "guide": "ajuda/index.html"}, "fr": {"title": "RESMED+ · Mouvements des poissons", "h1": "Mouvements des poissons", "sub": "Delta de l'Èbre – Marseille", "brandtip": "Réseau complet : du delta de l'Èbre à Marseille, avec ConnectMed, MigraToEbre et les récepteurs de pêcheurs", "help": "Guide d'utilisation : comment fonctionne cette application", "loading": "Chargement des détections…", "loaderr": "Impossible de charger les données : ", "g_period": "Période", "from": "du", "to": "au", "all": "Tout", "alltip": "Sélectionner toute la période d'étude", "g_play": "Lecture", "step": "pas", "h1o": "1 heure", "h3o": "3 heures", "h6o": "6 heures", "d1o": "1 jour", "w1o": "1 semaine", "play": "▶ Lecture", "pause": "❚❚ Pause", "back": "Pas précédent", "fwd": "Pas suivant", "speed": "vitesse", "speedtip": "Pas par seconde", "zin": "Zoom avant", "zout": "Zoom arrière", "zres": "Vue initiale", "species": "Espèces", "search": "Chercher une espèce ou un code…", "searcha": "Chercher une espèce", "spall": "Toutes", "spnone": "Aucune", "minh": "Heures min.", "indiv": "Individu", "allsel": "Tous les sélectionnés", "zonefil": "Passés par", "anyzone": "N'importe quelle zone", "inperiod": "Sur la période", "n_ind": "individus", "n_sp": "espèces", "n_det": "détections", "layers": "Couches", "zonego": "Centrer la carte sur", "wholenet": "Tout le réseau", "L-trail": "Traînées", "L-ghost": "Dernière position", "L-transit": "Trajet entre détections", "L-flow": "Flux entre stations", "L-use": "Utilisation par station", "L-hab": "Habitats", "L-mpa": "Réserve marine", "L-rec": "Récepteurs", "L-lab": "Noms des stations", "L-night": "Jour / nuit", "trail": "Longueur de traînée (s)", "gapd": "Prolonger le trajet entre détections jusqu'à (jours)", "wander": "Mouvement autour du récepteur (m)", "diel": "Rythme journalier (heure locale)", "dielnote": "Heures-poisson détectées par heure de la journée sur la période. Bande sombre : nuit approximative.", "detail": "Détail", "detailnote": "Survolez un poisson sur la carte, ou cliquez sur une station pour voir qui y est passé pendant la période.", "foot": "Position = centre d'activité (moyenne des coordonnées des récepteurs pondérée par le nombre de détections) à chaque pas de temps. Les poissons présents sur un même récepteur sont légèrement écartés pour pouvoir être comptés. Quand un poisson disparaît d'un récepteur et réapparaît sur un autre dans la limite de jours indiquée, le point blanc montre le trajet interpolé (pas le chemin réel). Les triangles dorés sont des récepteurs de pêcheurs. Données : réseau RESMED et réseaux partenaires en Méditerranée nord-occidentale.", "fishers": "Récepteurs de pêcheurs", "zn_CONNECT-MED": "France (ConnectMed)", "zn_MIGRATOEBRE": "Delta de l'Èbre (MigraToEbre)", "zn_BTN-IMEDEA": "Baléares (BTN-IMEDEA)", "zn_Cote sableuse Fr": "Côte sableuse (France)", "zn_Montgri": "Montgrí et Medes", "cttip": "individus détectés ≥ {h} h", "livestep": "{n} individus détectés pendant ce pas", "day": "jour", "days": "jours", "lg_sp": "Espèces sur la période", "lg_hab": "Habitats", "hab_Posidonia": "Posidonie", "hab_Cymodocea": "Cymodocée", "hab_Coralligenous": "Coralligène", "hab_Rocky bottoms": "Fonds rocheux", "tr_still": "Non détecté pendant {d} (entre deux détections à {s})", "tr_move": "Trajet {a} → {b} · {km} km en {d} sans détection", "detstep": "détections pendant ce pas", "lastdet": "Dernière détection : ", "nohab": "habitat non indiqué", "f_len": "Taille", "f_sex": "Sexe", "f_rel": "Lâcher", "f_tag": "Marque", "f_proj": "Projet", "f_span": "Période de détection", "f_hours": "Heures détecté", "f_det": "Détections", "f_fit": "Période de cet individu", "st_n": "{n} individus sur la période (heures-poisson par espèce) :", "st_none": "Aucune détection dans la sélection", "tl_axis": "individus/jour", "guide": "ajuda/fr.html"}, "en": {"title": "RESMED+ · Fish movements", "h1": "Fish movements", "sub": "Ebro Delta – Marseille", "brandtip": "Whole network: from the Ebro Delta to Marseille, including ConnectMed, MigraToEbre and fishers' receivers", "help": "User guide: how this application works", "loading": "Loading detections…", "loaderr": "The data could not be loaded: ", "g_period": "Period", "from": "from", "to": "to", "all": "All", "alltip": "Select the whole study period", "g_play": "Playback", "step": "step", "h1o": "1 hour", "h3o": "3 hours", "h6o": "6 hours", "d1o": "1 day", "w1o": "1 week", "play": "▶ Play", "pause": "❚❚ Pause", "back": "Step back", "fwd": "Step forward", "speed": "speed", "speedtip": "Steps per second", "zin": "Zoom in", "zout": "Zoom out", "zres": "Initial view", "species": "Species", "search": "Search species or code…", "searcha": "Search species", "spall": "All", "spnone": "None", "minh": "Min. hours", "indiv": "Individual", "allsel": "All selected", "zonefil": "Visited", "anyzone": "Any area", "inperiod": "In this period", "n_ind": "individuals", "n_sp": "species", "n_det": "detections", "layers": "Layers", "zonego": "Centre map on", "wholenet": "Whole network", "L-trail": "Trails", "L-ghost": "Last position", "L-transit": "Path between detections", "L-flow": "Flows between stations", "L-use": "Use per station", "L-hab": "Habitats", "L-mpa": "Marine reserve", "L-rec": "Receivers", "L-lab": "Station names", "L-night": "Day / night", "trail": "Trail length (s)", "gapd": "Extend path between detections up to (days)", "wander": "Movement around receiver (m)", "diel": "Daily pattern (local time)", "dielnote": "Fish-hours detected by hour of the day in this period. Dark band: approximate night.", "detail": "Details", "detailnote": "Hover over a fish on the map, or click a station to see which fish visited it during the period.", "foot": "Position = centre of activity (mean of the receivers' coordinates weighted by the number of detections) at each time step. Fish at the same receiver are spread out slightly so they can be counted. When a fish leaves one receiver and reappears at another within the set number of days, the white dot shows the interpolated path (not the real route). Gold triangles are receivers on fishing gear. Data: RESMED network and partner networks in the north-western Mediterranean.", "fishers": "Fishers' receivers", "zn_CONNECT-MED": "France (ConnectMed)", "zn_MIGRATOEBRE": "Ebro Delta (MigraToEbre)", "zn_BTN-IMEDEA": "Balearic Islands (BTN-IMEDEA)", "zn_Cote sableuse Fr": "Sandy coast (France)", "zn_Montgri": "Montgrí and Medes", "cttip": "individuals detected ≥ {h} h", "livestep": "{n} individuals detected in this step", "day": "day", "days": "days", "lg_sp": "Species in period", "lg_hab": "Habitats", "hab_Posidonia": "Posidonia", "hab_Cymodocea": "Cymodocea", "hab_Coralligenous": "Coralligenous", "hab_Rocky bottoms": "Rocky bottom", "tr_still": "Not detected for {d} (between two detections at {s})", "tr_move": "Path {a} → {b} · {km} km in {d} without detection", "detstep": "detections in this step", "lastdet": "Last detection: ", "nohab": "habitat not recorded", "f_len": "Length", "f_sex": "Sex", "f_rel": "Release", "f_tag": "Tag", "f_proj": "Project", "f_span": "Detection period", "f_hours": "Hours detected", "f_det": "Detections", "f_fit": "This individual's period", "st_n": "{n} individuals in the period (fish-hours per species):", "st_none": "No detections in the selection", "tl_axis": "individuals/day", "guide": "ajuda/en.html"}, "es": {"title": "RESMED+ · Movimiento de peces", "h1": "Movimiento de peces", "sub": "Delta del Ebro – Marsella", "brandtip": "Red completa: del delta del Ebro a Marsella, con ConnectMed, MigraToEbre y receptores de pescadores", "help": "Guía de uso: cómo funciona esta aplicación", "loading": "Cargando detecciones…", "loaderr": "No se han podido cargar los datos: ", "g_period": "Periodo", "from": "desde", "to": "hasta", "all": "Todo", "alltip": "Selecciona todo el periodo de estudio", "g_play": "Reproducción", "step": "paso", "h1o": "1 hora", "h3o": "3 horas", "h6o": "6 horas", "d1o": "1 día", "w1o": "1 semana", "play": "▶ Reproducir", "pause": "❚❚ Pausa", "back": "Paso atrás", "fwd": "Paso adelante", "speed": "velocidad", "speedtip": "Pasos por segundo", "zin": "Acercar", "zout": "Alejar", "zres": "Vista inicial", "species": "Especies", "search": "Busca especie o código…", "searcha": "Busca especie", "spall": "Todas", "spnone": "Ninguna", "minh": "Mín. horas", "indiv": "Individuo", "allsel": "Todos los seleccionados", "zonefil": "Han pasado por", "anyzone": "Cualquier zona", "inperiod": "En el periodo", "n_ind": "individuos", "n_sp": "especies", "n_det": "detecciones", "layers": "Capas", "zonego": "Centrar el mapa en", "wholenet": "Toda la red", "L-trail": "Estelas", "L-ghost": "Última posición", "L-transit": "Recorrido entre detecciones", "L-flow": "Flujos entre estaciones", "L-use": "Uso por estación", "L-hab": "Hábitats", "L-mpa": "Reserva marina", "L-rec": "Receptores", "L-lab": "Nombres de estaciones", "L-night": "Día / noche", "trail": "Longitud de la estela (s)", "gapd": "Alargar el recorrido entre detecciones hasta (días)", "wander": "Movimiento alrededor del receptor (m)", "diel": "Patrón diario (hora local)", "dielnote": "Horas-pez detectadas por hora del día en el periodo. Franja oscura: noche aproximada.", "detail": "Detalle", "detailnote": "Pasa el ratón por encima de un pez en el mapa, o haz clic en una estación para ver quién ha pasado por ella durante el periodo.", "foot": "Posición = centro de actividad (media de las coordenadas de los receptores ponderada por el número de detecciones) en cada paso de tiempo. Los peces que coinciden en un mismo receptor se separan ligeramente para poder contarlos. Cuando un pez desaparece de un receptor y vuelve a aparecer en otro dentro del límite de días indicado, el punto blanco muestra el recorrido interpolado (no el camino real). Los triángulos dorados son receptores de pescadores. Datos: red RESMED y redes colaboradoras en el Mediterráneo noroccidental.", "fishers": "Receptores de pescadores", "zn_CONNECT-MED": "Francia (ConnectMed)", "zn_MIGRATOEBRE": "Delta del Ebro (MigraToEbre)", "zn_BTN-IMEDEA": "Baleares (BTN-IMEDEA)", "zn_Cote sableuse Fr": "Costa arenosa (Francia)", "zn_Montgri": "Montgrí y Medes", "cttip": "individuos detectados ≥ {h} h", "livestep": "{n} individuos detectados en este paso", "day": "día", "days": "días", "lg_sp": "Especies en el periodo", "lg_hab": "Hábitats", "hab_Posidonia": "Posidonia", "hab_Cymodocea": "Cymodocea", "hab_Coralligenous": "Coralígeno", "hab_Rocky bottoms": "Fondo rocoso", "tr_still": "Sin detectar durante {d} (entre dos detecciones en {s})", "tr_move": "Recorrido {a} → {b} · {km} km en {d} sin detectar", "detstep": "detecciones en este paso", "lastdet": "Última detección: ", "nohab": "hábitat no indicado", "f_len": "Talla", "f_sex": "Sexo", "f_rel": "Liberación", "f_tag": "Marca", "f_proj": "Proyecto", "f_span": "Periodo detectado", "f_hours": "Horas detectado", "f_det": "Detecciones", "f_fit": "Periodo de este individuo", "st_n": "{n} individuos en el periodo (horas-pez por especie):", "st_none": "Ninguna detección de la selección", "tl_axis": "individuos/día", "guide": "ajuda/es.html"}};
+const NAMES={"ca": {"Dicentrarchus labrax": "llobarro", "Sparus aurata": "orada", "Sarpa salpa": "salpa", "Seriola dumerili": "círvia", "Epinephelus marginatus": "mero", "Sphyraena viridensis": "espet", "Dentex dentex": "déntol", "Lithognathus mormyrus": "mabre", "Lichia amia": "palomida", "Chelon labrosus": "llissa llobarrera", "Spondyliosoma cantharus": "càntera", "Coryphaena hippurus": "llampuga", "Diplodus puntazzo": "morruda", "Diplodus sargus": "sard", "Diplodus vulgaris": "variada", "Diplodus cervinus": "sard imperial", "Pomatomus saltatrix": "tallahams", "Oblada melanura": "oblada", "Balistes capriscus": "surer", "Dasyatis pastinaca": "escurçana", "Pagellus erythrinus": "pagell", "Myliobatis aquila": "milana", "Scorpaena scrofa": "cap-roig", "Palinurus elephas": "llagosta", "Dactylopterus volitans": "oriola", "Pagrus pagrus": "pagre", "Sciaena umbra": "corball", "Umbrina cirrosa": "reig", "Prionace glauca": "tintorera", "Salmo trutta": "truita", "Abramis brama": "brema", "Conger conger": "congre", "Mola mola": "bot", "Scyliorhinus canicula": "gat"}, "fr": {"Dicentrarchus labrax": "bar commun", "Sparus aurata": "daurade royale", "Sarpa salpa": "saupe", "Seriola dumerili": "sériole couronnée", "Epinephelus marginatus": "mérou brun", "Sphyraena viridensis": "bécune à bouche jaune", "Dentex dentex": "denté commun", "Lithognathus mormyrus": "marbré", "Lichia amia": "liche", "Chelon labrosus": "mulet lippu", "Chelon saliens": "mulet sauteur", "Spondyliosoma cantharus": "griset", "Coryphaena hippurus": "coryphène", "Diplodus puntazzo": "sar à museau pointu", "Diplodus sargus": "sar commun", "Diplodus vulgaris": "sar à tête noire", "Diplodus cervinus": "sar tambour", "Pomatomus saltatrix": "tassergal", "Oblada melanura": "oblade", "Balistes capriscus": "baliste", "Dasyatis pastinaca": "pastenague commune", "Pagellus erythrinus": "pageot commun", "Myliobatis aquila": "aigle de mer", "Aetomylaeus bovinus": "mourine vachette", "Pteroplatytrygon violacea": "pastenague violette", "Scorpaena scrofa": "rascasse rouge", "Palinurus elephas": "langouste rouge", "Dactylopterus volitans": "grondin volant", "Pagrus pagrus": "pagre", "Sciaena umbra": "corb", "Umbrina cirrosa": "ombrine côtière", "Prionace glauca": "peau bleue", "Salmo trutta": "truite", "Abramis brama": "brème", "Raja undulata": "raie brunette", "Raja brachyura": "raie lisse", "Raja asterias": "raie étoilée", "Torpedo marmorata": "torpille marbrée", "Torpedo torpedo": "torpille ocellée", "Conger conger": "congre", "Hexanchus griseus": "requin griset", "Mola mola": "poisson-lune", "Scyliorhinus canicula": "petite roussette"}, "en": {"Dicentrarchus labrax": "European seabass", "Sparus aurata": "gilthead seabream", "Sarpa salpa": "salema", "Seriola dumerili": "greater amberjack", "Epinephelus marginatus": "dusky grouper", "Sphyraena viridensis": "yellowmouth barracuda", "Dentex dentex": "common dentex", "Lithognathus mormyrus": "sand steenbras", "Lichia amia": "leerfish", "Chelon labrosus": "thicklip grey mullet", "Chelon saliens": "leaping mullet", "Spondyliosoma cantharus": "black seabream", "Coryphaena hippurus": "common dolphinfish", "Diplodus puntazzo": "sharpsnout seabream", "Diplodus sargus": "white seabream", "Diplodus vulgaris": "common two-banded seabream", "Diplodus cervinus": "zebra seabream", "Pomatomus saltatrix": "bluefish", "Oblada melanura": "saddled seabream", "Balistes capriscus": "grey triggerfish", "Dasyatis pastinaca": "common stingray", "Pagellus erythrinus": "common pandora", "Myliobatis aquila": "common eagle ray", "Aetomylaeus bovinus": "bull ray", "Pteroplatytrygon violacea": "pelagic stingray", "Scorpaena scrofa": "red scorpionfish", "Palinurus elephas": "European spiny lobster", "Dactylopterus volitans": "flying gurnard", "Pagrus pagrus": "red porgy", "Sciaena umbra": "brown meagre", "Umbrina cirrosa": "shi drum", "Prionace glauca": "blue shark", "Salmo trutta": "brown trout", "Abramis brama": "common bream", "Raja undulata": "undulate ray", "Raja brachyura": "blonde ray", "Raja asterias": "starry ray", "Torpedo marmorata": "marbled electric ray", "Torpedo torpedo": "common torpedo", "Conger conger": "European conger", "Hexanchus griseus": "bluntnose sixgill shark", "Mola mola": "ocean sunfish", "Scyliorhinus canicula": "small-spotted catshark"}, "es": {"Dicentrarchus labrax": "lubina", "Sparus aurata": "dorada", "Sarpa salpa": "salema", "Seriola dumerili": "pez de limón", "Epinephelus marginatus": "mero", "Sphyraena viridensis": "espetón", "Dentex dentex": "dentón", "Lithognathus mormyrus": "herrera", "Lichia amia": "palometón", "Chelon labrosus": "lisa", "Chelon saliens": "galupe", "Spondyliosoma cantharus": "chopa", "Coryphaena hippurus": "lampuga", "Diplodus puntazzo": "sargo picudo", "Diplodus sargus": "sargo", "Diplodus vulgaris": "mojarra", "Diplodus cervinus": "sargo breado", "Pomatomus saltatrix": "anjova", "Oblada melanura": "oblada", "Balistes capriscus": "pez ballesta", "Dasyatis pastinaca": "pastinaca", "Pagellus erythrinus": "breca", "Myliobatis aquila": "águila marina", "Aetomylaeus bovinus": "chucho", "Pteroplatytrygon violacea": "raya látigo violeta", "Scorpaena scrofa": "cabracho", "Palinurus elephas": "langosta", "Dactylopterus volitans": "alón", "Pagrus pagrus": "pargo", "Sciaena umbra": "corvallo", "Umbrina cirrosa": "verrugato", "Prionace glauca": "tintorera", "Salmo trutta": "trucha", "Abramis brama": "brema", "Raja undulata": "raya mosaico", "Raja brachyura": "raya boca de rosa", "Raja asterias": "raya estrellada", "Torpedo marmorata": "tembladera", "Torpedo torpedo": "torpedo ocelado", "Conger conger": "congrio", "Hexanchus griseus": "cañabota", "Mola mola": "pez luna", "Scyliorhinus canicula": "pintarroja"}};
+const LOCALES={ca:"ca-ES",fr:"fr-FR",en:"en-GB",es:"es-ES"};
+let LANG=(()=>{const h=(location.hash||"").slice(1).toLowerCase();if(I18N[h])return h;try{const v=localStorage.getItem("resmed_lang");if(I18N[v])return v;}catch(e){}const n=(navigator.language||"ca").slice(0,2);return n==="fr"?"fr":n==="en"?"en":n==="es"?"es":"ca";})();
+function t(k,v){let s=(I18N[LANG]&&I18N[LANG][k])??I18N.ca[k]??k;if(v)for(const a in v)s=s.split("{"+a+"}").join(v[a]);return s;}
+function cn(sp){return (NAMES[LANG]||{})[sp]||"";}
+function dec(x,d){return new Intl.NumberFormat(LOCALES[LANG],{maximumFractionDigits:d,minimumFractionDigits:d}).format(x);};
+const HABC={Posidonia:"#3f7d4e",Cymodocea:"#86b36b",Coralligenous:"#b0526a","Rocky bottoms":"#7a6a58"};
+const $=id=>document.getElementById(id);
+let M,F=[],SP=[],ST=[],spMap=new Map(),fishById=new Map();
+let tMin,tMax;
+const S={zone:"",gap:240,sel:new Set(),fish:"",t0:0,t1:0,cur:0,frac:0,step:24,playing:false,minh:5,trail:1.2,wander:90,at:0,lastPush:-1,hoverFish:null,station:null};
+let fmtD=new Intl.DateTimeFormat("ca-ES",{timeZone:"Europe/Madrid",day:"2-digit",month:"short",year:"numeric"});
+let fmtDT=new Intl.DateTimeFormat("ca-ES",{timeZone:"Europe/Madrid",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+let nf=new Intl.NumberFormat("ca-ES");
+const hToDate=h=>new Date(h*H);
+const isoDay=h=>new Date(h*H).toISOString().slice(0,10);
+const dayToH=s=>Math.floor(Date.parse(s+"T00:00:00Z")/H);
+// Europe/Madrid offset (CET/CEST)
+const dstCache={};
+function dstRange(y){ if(dstCache[y])return dstCache[y];
+  const lastSun=(m)=>{const d=new Date(Date.UTC(y,m+1,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.getTime()/H+1;};
+  return dstCache[y]=[lastSun(2),lastSun(9)];}
+function localHour(h){const y=new Date(h*H).getUTCFullYear();const r=dstRange(y);const off=(h>=r[0]&&h<r[1])?2:1;return ((h+off)%24+24)%24;}
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296;}
+function fallbackColor(code){const h=Math.round(hash(code)*360);return `hsl(${h} 65% 62%)`;}
+
+async function load(){
+  const RD=window.RD||{};if(!RD.meta)throw new Error("data_meta.js");const m=RD.meta;const tr={};for(const k of Object.keys(RD))if(k.startsWith("tracks_"))Object.assign(tr,RD[k]);
+  M=m; ST=m.stations; const [LAT0,LON0]=m.origin;
+  for(const f of m.fish){
+    const r=tr[f.id]; const n=r.t.length;
+    const T=new Int32Array(n),LA=new Float32Array(n),LO=new Float32Array(n),N=new Uint16Array(n),Sx=new Uint16Array(n);
+    let acc=0; for(let i=0;i<n;i++){acc+=r.t[i];T[i]=acc;LA[i]=LAT0+r.y[i]/1e5;LO[i]=LON0+r.x[i]/1e5;N[i]=Math.min(65535,r.n[i]);Sx[i]=r.s[i];}
+    f.T=T;f.LA=LA;f.LO=LO;f.N=N;f.S=Sx;f.zs=new Set(f.zones);f.jit=hash(f.id)*Math.PI*2;f.jr=0.5+hash(f.id+"r")*0.5;
+    F.push(f);fishById.set(f.id,f);
+    let sp=spMap.get(f.sp); if(!sp){sp={name:f.sp,code:f.code,color:m.colors[f.code]||fallbackColor(f.code),fish:[]};spMap.set(f.sp,sp);SP.push(sp);}
+    sp.fish.push(f);
+  }
+  SP.sort((a,b)=>b.fish.length-a.fish.length||a.name.localeCompare(b.name));
+  tMin=Math.min(...F.map(f=>f.first)); tMax=Math.max(...F.map(f=>f.last));
+  for(const s of ST){s.dep=s.dep.map(([a,b])=>[a,b==null?tMax+24:b]);}
+  buildDaily();
+  // default: month with most individuals detected
+  let best=0,bi=0; const D=daily.length;
+  for(let d=0;d+30<=D;d+=7){let set=new Set();for(let k=d;k<d+30;k++)for(const id of dailyFish[k])set.add(id);if(set.size>best){best=set.size;bi=d;}}
+  S.t0=dayStart; S.t1=fullEnd(); S.cur=S.t0; // per defecte, tot el període d'estudi
+  for(const sp of SP) if(sp.fish.some(f=>f.hours>=S.minh)) S.sel.add(sp.name);
+  $("d0").min=$("d1").min=isoDay(tMin);$("d0").max=$("d1").max=isoDay(tMax);
+  buildZones(); syncDates(); buildSpeciesList(); buildFishSel(); setupMap(); buildMasks(); recompute(); $("loading").remove(); requestAnimationFrame(loop);
+}
+// ---- daily summaries for timeline
+let daily=[],dailyFish=[],dayStart,activeRec=[];
+function buildDaily(){
+  dayStart=Math.floor(tMin/24)*24; const D=Math.ceil((tMax+1-dayStart)/24);
+  dailyFish=Array.from({length:D},()=>[]);
+  for(const f of F){let last=-1;for(let i=0;i<f.T.length;i++){const d=(f.T[i]-dayStart)/24|0;if(d!==last){dailyFish[d].push(f.id);last=d;}}}
+  daily=new Array(D).fill(0);
+  activeRec=new Array(D).fill(0);
+  for(let d=0;d<D;d++){const h=dayStart+d*24+12;let c=0;for(const s of ST)if(s.dep.some(([a,b])=>h>=a&&h<b))c++;activeRec[d]=c;}
+}
+// ---- zones
+const ZONES=new Map();
+function zoneOf(s){return s.fisher?"Pescadors":s.zone;}
+function zoneName(z){return z==="Pescadors"?t("fishers"):(I18N[LANG]["zn_"+z]||z);}
+function buildZones(){
+  for(const s of ST){const z=zoneOf(s);let b=ZONES.get(z);if(!b){b={n:0,la:[],lo:[]};ZONES.set(z,b);}b.n++;b.la.push(s.lat);b.lo.push(s.lon);}
+  const order=[...ZONES.entries()].map(([z,b])=>[z,(b.la.reduce((a,c)=>a+c,0)/b.n)]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);
+  const nice=zoneName;
+  const used=new Set(F.flatMap(f=>f.zones));
+  for(const z of order){if(z==="Pescadors")continue;const o=document.createElement("option");o.value=z;o.textContent=nice(z);$("zonego").appendChild(o);
+    if(used.has(z)){const o2=o.cloneNode(true);$("zonefil").appendChild(o2);}}
+  const o=document.createElement("option");o.value="Pescadors";o.textContent=t("fishers");$("zonefil").appendChild(o);
+}
+function fitBox(la0,la1,lo0,lo1,pad){const r=cv.getBoundingClientRect();pad=pad||1.15;view.lat=(la0+la1)/2;view.lon=(lo0+lo1)/2;
+  const latS=Math.max(.02,(la1-la0)*pad),lonS=Math.max(.02,(lo1-lo0)*pad);view.k=Math.min(r.height/latS,r.width/(lonS*KLAT));base=null;}
+function q(a,p){const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.max(0,Math.round(p*(s.length-1))))];}
+// ---- selection
+function visibleFish(){
+  if(S.fish){const f=fishById.get(S.fish);return f?[f]:[];}
+  return F.filter(f=>S.sel.has(f.sp)&&f.hours>=S.minh&&(!S.zone||f.zs.has(S.zone)));
+}
+function lb(T,v){let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<v)lo=m+1;else hi=m;}return lo;}
+// ---- species list
+function buildSpeciesList(){
+  const q=$("sp-search").value.trim().toLowerCase(); const box=$("splist"); box.innerHTML="";
+  for(const sp of SP){
+    const cat=cn(sp.name)||""; if(q&&!(sp.name.toLowerCase().includes(q)||cat.includes(q)||sp.code.toLowerCase().includes(q)))continue;
+    const n=sp.fish.filter(f=>f.hours>=S.minh).length;
+    const el=document.createElement("label"); el.className="sp"+(n?"":" dim");
+    el.innerHTML=`<input type="checkbox" ${S.sel.has(sp.name)?"checked":""} aria-label="${sp.name}"><i class="sw" style="background:${sp.color}"></i><div class="nm"><em>${sp.name}</em><span>${cat?cat+" · ":""}${sp.code}</span></div><div class="ct" title="${t("cttip",{h:S.minh})}">${n}/${sp.fish.length}</div>`;
+    el.querySelector("input").addEventListener("change",e=>{e.target.checked?S.sel.add(sp.name):S.sel.delete(sp.name);S.fish="";buildFishSel();recompute();});
+    box.appendChild(el);
+  }
+}
+function buildFishSel(){
+  const sel=$("fishsel"); const cur=S.fish; sel.innerHTML='<option value="">'+t("allsel")+'</option>';
+  for(const sp of SP){ if(!S.sel.has(sp.name))continue; const og=document.createElement("optgroup"); og.label=sp.name;
+    for(const f of sp.fish){ if(f.hours<S.minh||(S.zone&&!f.zs.has(S.zone)))continue; const o=document.createElement("option"); o.value=f.id;
+      o.textContent=`${f.id}${f.len?` · ${f.len} cm`:""} · ${f.hours} h`; og.appendChild(o);} if(og.children.length)sel.appendChild(og);}
+  sel.value=cur;
+}
+// ---- map
+const cv=$("map"),ctx=cv.getContext("2d");
+const view={lat:42.047,lon:3.215,k:9000};// px per degree latitude
+const KLAT=Math.cos(42.05*Math.PI/180);
+let W=0,Hh=0,dpr=1,base=null;
+function proj(lat,lon){return [W/2+(lon-view.lon)*view.k*KLAT,Hh/2-(lat-view.lat)*view.k];}
+function unproj(x,y){return [view.lat-(y-Hh/2)/view.k, view.lon+(x-W/2)/(view.k*KLAT)];}
+function resize(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;base=null;draw();
+  const t=$("tl"),rr=t.getBoundingClientRect();t.width=rr.width*dpr;t.height=rr.height*dpr;drawTimeline();
+  const d=$("diel"),rd=d.getBoundingClientRect();d.width=rd.width*dpr;d.height=rd.height*dpr;drawDiel();}
+function homeView(){const fx=ST.filter(s=>!s.fisher&&s.proj!=="BTN-IMEDEA");fitBox(Math.min(...fx.map(s=>s.lat)),Math.max(...fx.map(s=>s.lat)),Math.min(...fx.map(s=>s.lon)),Math.max(...fx.map(s=>s.lon)),1.12);}
+function setupMap(){
+  homeView();
+  new ResizeObserver(resize).observe($("mapwrap"));new ResizeObserver(resize).observe($("timeline"));
+  let drag=null;
+  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,lat:view.lat,lon:view.lon,moved:false};cv.setPointerCapture(e.pointerId);cv.classList.add("drag");});
+  cv.addEventListener("pointermove",e=>{
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;view.lon=drag.lon-dx/(view.k*KLAT);view.lat=drag.lat+dy/view.k;base=null;draw();return;}
+    hover(e);});
+  cv.addEventListener("pointerup",e=>{cv.classList.remove("drag");if(drag&&!drag.moved)click(e);drag=null;});
+  cv.addEventListener("pointerleave",()=>{$("tip").style.display="none";S.hoverFish=null;});
+  cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.25:0.8);},{passive:false});
+  $("zin").onclick=()=>zoomAt(W/2,Hh/2,1.5);$("zout").onclick=()=>zoomAt(W/2,Hh/2,1/1.5);$("zres").onclick=()=>{homeView();base=null;draw();};
+}
+function zoomAt(x,y,f){const [la,lo]=unproj(x,y);view.k=Math.max(60,Math.min(200000,view.k*f));const [x2,y2]=proj(la,lo);view.lon+=(x2-x)/(view.k*KLAT);view.lat-=(y2-y)/view.k;base=null;draw();}
+function pathRings(c,rings){for(const ring of rings){ring.forEach(([lo,la],i)=>{const [x,y]=proj(la,lo);i?c.lineTo(x,y):c.moveTo(x,y);});c.closePath();}}
+function drawBase(){
+  base=document.createElement("canvas");base.width=W*dpr;base.height=Hh*dpr;const c=base.getContext("2d");c.scale(dpr,dpr);
+  c.fillStyle="#bcdcec";c.fillRect(0,0,W,Hh);
+  if($("L-hab").checked){c.globalAlpha=.55;for(const h of M.geo.hab){if(h.g.type!=="Polygon")continue;c.fillStyle=HABC[h.p]||"#557";c.beginPath();pathRings(c,h.g.coordinates);c.fill("evenodd");}c.globalAlpha=1;}
+  c.fillStyle="#d9cfb6";c.strokeStyle="#8f866f";c.lineWidth=.8;
+  const lands=view.k>12000?M.geo.landhi:[];c.lineWidth=view.k>12000?.8:.6;
+  for(const l of M.geo.land){c.beginPath();pathRings(c,l.g.coordinates);c.fill("evenodd");if(!lands.length)c.stroke();}
+  if(lands.length){c.strokeStyle="#d9cfb6";for(const l of M.geo.land){c.beginPath();pathRings(c,l.g.coordinates);c.stroke();}c.strokeStyle="#8f866f";for(const l of lands){c.beginPath();pathRings(c,l.g.coordinates);c.fill("evenodd");c.stroke();}}
+  if($("L-mpa").checked){for(const p of M.geo.mpa){if(p.g.type!=="Polygon"||p.p==="PN")continue;c.beginPath();pathRings(c,p.g.coordinates);c.setLineDash(p.p==="RNP"?[]:[6,4]);c.strokeStyle=p.p==="RNP"?"#c9780c":"#c9780cb0";c.lineWidth=p.p==="RNP"?1.6:1.1;c.stroke();}c.setLineDash([]);}
+  // scale bar
+  const m1km=1000/111320*view.k; let km=[0.25,0.5,1,2,5,10,20,50,100].find(v=>v*m1km>=70)||100;
+  const px=km*m1km; c.fillStyle="#1d3347";c.fillRect(W-px-20,Hh-24,px,3);c.font="11px Barlow, sans-serif";c.textAlign="center";c.fillText(km+" km",W-px/2-20,Hh-30);
+}
+let positions=[];// for hover
+function draw(){
+  if(!M||!W)return; if(!base)drawBase();
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(base,0,0,W,Hh);
+  const t0=S.cur,t1=S.cur+S.step;
+  // dia/nit: enfosqueix segons l'altura del sol a les Medes (només amb passos de menys d'un dia)
+  let alt=null;
+  if($("L-night").checked&&S.step<24){alt=sunAlt(t0+S.frac*S.step);const a=alt>=0?0:alt<=-12?.42:.42*(-alt/12);
+    if(a>0){ctx.fillStyle=`rgba(8,22,48,${a})`;ctx.fillRect(0,0,W,Hh);}}
+  // receivers
+  if($("L-rec").checked){
+    for(const s of ST){const [x,y]=proj(s.lat,s.lon);const act=s.dep.some(([a,b])=>a<t1&&b>t0);
+      if(x<-10||y<-10||x>W+10||y>Hh+10)continue;const rs=view.k<3000?1.8:view.k<12000?2.4:3;
+      if(s.fisher){if(!act)continue;ctx.beginPath();ctx.moveTo(x,y-rs-1);ctx.lineTo(x+rs+1,y+rs);ctx.lineTo(x-rs-1,y+rs);ctx.closePath();ctx.fillStyle="#d9a21b";ctx.fill();ctx.strokeStyle="#5a4300";ctx.lineWidth=.8;ctx.stroke();}
+      else{ctx.beginPath();ctx.rect(x-rs,y-rs,rs*2,rs*2);if(act){ctx.fillStyle="#1d3347";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=rs<2.5?.6:1;ctx.stroke();}else{ctx.strokeStyle="#6f8796";ctx.lineWidth=.8;ctx.stroke();}}
+      if(s===S.station){ctx.strokeStyle="#f2b84b";ctx.lineWidth=2;ctx.strokeRect(x-6,y-6,12,12);}
+      if($("L-lab").checked&&(view.k>15000||!s.fisher)&&view.k>4000){ctx.fillStyle="#1d3347";ctx.font="10.5px Barlow, sans-serif";ctx.textAlign="left";ctx.fillText(s.code+" "+s.name,x+6,y-5);}}
+  }
+  if($("L-use").checked)drawUse();
+  if($("L-flow").checked)drawFlows();
+  // fish
+  const vis=visibleFish(); positions=[]; const jr=Math.max(3,Math.min(14,view.k/1500));
+  const ghost=$("L-ghost").checked;
+  const fr=S.frac, e=fr*fr*(3-2*fr), nextOK=fr>0&&t1<S.t1, mem=Math.max(48,S.step*2);
+  const transitOn=$("L-transit").checked; let tr=null;
+  const push=S.at!==S.lastPush; S.lastPush=S.at; const tailOn=$("L-trail").checked&&S.trail>0;
+  for(const f of vis){
+    const col=spMap.get(f.sp).color; let jx=Math.cos(f.jit)*jr*f.jr*.6, jy=Math.sin(f.jit)*jr*f.jr*.6;
+    const A=coaAt(f,t0,t1), B=nextOK?coaAt(f,t1,t1+S.step):null;
+    let from=A;
+    if(!from&&B){const i=lb(f.T,t0)-1;if(i>=0&&t0-f.T[i]<=mem&&f.T[i]>=S.t0)from=[f.LA[i],f.LO[i],0,f.S[i]];}
+    let pos=null,alpha=1;
+    if(from&&B){const pl=route(from,B,from[3],B[3]);let rp;
+      if(pl.length===2&&A){const C=coaAt(f,t0-S.step,t0)||A,D=(t1+S.step<=S.t1?coaAt(f,t1+S.step,t1+2*S.step):null)||B;rp=[cr(C[0],A[0],B[0],D[0],fr),cr(C[1],A[1],B[1],D[1],fr)];}
+      else rp=along(pl,fr).p;
+      pos=[rp[0],rp[1],A?A[2]+(B[2]-A[2])*fr:B[2]];}
+    else if(A){pos=A;alpha=nextOK?1-.75*e:1;}
+    else if(B){pos=B;alpha=e;}
+    if(!f.hist)f.hist=[];
+    if(pos){const sk=seaK(pos[0],pos[1],f,jx,jy);jx*=sk;jy*=sk;const w=wanderAt(f);const la=pos[0]+w[0]*sk,lo=pos[1]+w[1]*sk;
+      if(push){f.hist.push([la,lo,S.at]);}
+      while(f.hist.length&&f.hist[0][2]<S.at-S.trail)f.hist.shift();
+      const [x,y]=proj(la,lo);const r=Math.min(7,3+Math.log10(pos[2]+1)*1.5);
+      if(tailOn)drawTail(f,col,r,alpha,jx,jy);
+      ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x+jx,y+jy,r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=f.id===S.hoverFish?2.5:1;ctx.strokeStyle=f.id===S.hoverFish?"#fff":"#0d1d2b";ctx.stroke();ctx.globalAlpha=1;
+      positions.push({f,x:x+jx,y:y+jy,r,live:true,n:Math.round(pos[2])});}
+    else if(transitOn&&(tr=transitAt(f,t0+fr*S.step))){
+      const still=tr.km<0.15, sk=seaK(tr.p[0],tr.p[1],f,jx,jy), w=wanderAt(f), la=tr.p[0]+w[0]*sk, lo=tr.p[1]+w[1]*sk; jx*=sk;jy*=sk;
+      if(push)f.hist.push([la,lo,S.at]); while(f.hist.length&&f.hist[0][2]<S.at-S.trail)f.hist.shift();
+      const [x,y]=proj(la,lo);
+      if(!still){const pl=tr.pl,P=q=>{const [x,y]=proj(q[0],q[1]);return [x+jx,y+jy];};ctx.strokeStyle=col;
+        ctx.setLineDash([3,4]);ctx.globalAlpha=.35;ctx.lineWidth=1.2;ctx.beginPath();let q=P(tr.p);ctx.moveTo(q[0],q[1]);for(let k=tr.i;k<pl.length;k++){q=P(pl[k]);ctx.lineTo(q[0],q[1]);}ctx.stroke();ctx.setLineDash([]);
+        ctx.globalAlpha=.6;ctx.lineWidth=1.8;ctx.beginPath();q=P(pl[0]);ctx.moveTo(q[0],q[1]);for(let k=1;k<tr.i;k++){q=P(pl[k]);ctx.lineTo(q[0],q[1]);}q=P(tr.p);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.globalAlpha=1;}
+      if(tailOn)drawTail(f,col,4,.8,jx,jy);
+      ctx.beginPath();ctx.arc(x+jx,y+jy,still?3.6:4,0,7);
+      if(still){ctx.globalAlpha=.6;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle="#ffffff";ctx.stroke();}
+      else{ctx.fillStyle="#ffffff";ctx.globalAlpha=.95;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();ctx.globalAlpha=1;}
+      positions.push({f,x:x+jx,y:y+jy,r:5,live:false,transit:tr});}
+    else{ if(push&&f.hist.length)f.hist.length=0;
+      if(ghost){const i=lb(f.T,t0)-1; if(i>=0&&t0-f.T[i]<=mem&&f.T[i]>=S.t0){const sk=seaK(f.LA[i],f.LO[i],f,jx,jy);jx*=sk;jy*=sk;const w=wanderAt(f);const [x,y]=proj(f.LA[i]+w[0]*sk,f.LO[i]+w[1]*sk);ctx.beginPath();ctx.arc(x+jx,y+jy,3.2,0,7);ctx.strokeStyle=col;ctx.globalAlpha=.75;ctx.lineWidth=1.4;ctx.stroke();ctx.globalAlpha=1;positions.push({f,x:x+jx,y:y+jy,r:4,live:false,last:f.T[i]});}}}
+  }
+  // clock
+  const tc=t0+S.frac*S.step;const dark=alt!=null&&alt<-4;$("ct").style.color=dark?"#eef4f8":"#13283a";$("ct").style.textShadow=dark?"0 1px 3px #000a":"0 1px 0 #ffffff80";$("cs").style.color=dark?"#c9d6e0":"#33506a";$("ct").textContent=(alt==null?"":alt>0?"☀ ":alt>-6?"◐ ":"☾ ")+(S.step>=24?fmtD.format(hToDate(tc)):fmtDT.format(hToDate(tc)));
+  const live=positions.filter(p=>p.live).length;
+  $("cs").textContent=t("livestep",{n:live})+" · "+(S.step>=24?(S.step/24)+" "+t(S.step>24?"days":"day"):S.step+" h");
+  drawTimelineCursor();
+}
+function drawTail(f,col,r,alpha,jx,jy){const h=f.hist,n=h.length;if(n<2)return;ctx.strokeStyle=col;ctx.lineCap="round";
+  let [px,py]=proj(h[0][0],h[0][1]);
+  for(let k=1;k<n;k++){const q=(h[k][2]-(S.at-S.trail))/S.trail;const [qx,qy]=proj(h[k][0],h[k][1]);
+    ctx.globalAlpha=Math.max(0,.75*q)*alpha;ctx.lineWidth=Math.max(.5,r*1.2*q);ctx.beginPath();ctx.moveTo(px+jx,py+jy);ctx.lineTo(qx+jx,qy+jy);ctx.stroke();px=qx;py=qy;}
+  ctx.globalAlpha=1;ctx.lineCap="butt";}
+// desplaçament aleatori suau al voltant del centre d'activitat (soroll de sinusoides per peix)
+function wanderAt(f){if(!S.wander)return [0,0];if(!f.wp){const r=k=>hash(f.id+k);f.wp=[.55+r("a")*.9,.35+r("b")*.7,.6+r("c")*.9,.4+r("d")*.7,r("e")*6.3,r("f")*6.3,r("g")*6.3,r("h")*6.3,.7+r("i")*.6];}
+  const p=f.wp,t=S.at,amp=Math.max(S.wander,5*111320/view.k)*p[8];
+  const mx=amp*(.55*Math.sin(p[0]*t+p[4])+.3*Math.sin(p[1]*t*1.7+p[5])+.15*Math.sin(p[2]*t*3.1+p[7]));
+  const my=amp*(.55*Math.sin(p[2]*t+p[6])+.3*Math.sin(p[3]*t*1.9+p[7])+.15*Math.sin(p[0]*t*2.7+p[5]));
+  return [my/111320, mx/(111320*KLAT)];}
+function resetTails(){for(const f of F)f.hist=[];}
+// altura solar (graus) al centre de la vista, aproximació NOAA
+function sunAlt(h){const d=h/24-10957.5;const g=(357.529+.98560028*d)*Math.PI/180;const q=280.459+.98564736*d;
+  const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*Math.PI/180;const e=(23.439-3.6e-7*d)*Math.PI/180;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L));
+  const gmst=(18.697374558+24.06570982441908*d)%24;const ha=((gmst*15+view.lon)*Math.PI/180)-ra;const lat=view.lat*Math.PI/180;
+  return Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha))*180/Math.PI;}
+// desplaçament interpolat entre dues deteccions separades (> 2 km) dins del límit de dies
+// recorregut interpolat entre dues deteccions consecutives separades com a màxim S.gap hores
+function transitAt(f,tc){const j=lb(f.T,tc);const i=j-1;if(i<0||j>=f.T.length)return null;const g=f.T[j]-f.T[i];if(g<1||g>S.gap)return null;
+  if(f.T[i]<S.t0-S.gap)return null;const a=[f.LA[i],f.LO[i]],b=[f.LA[j],f.LO[j]];const km=Math.hypot((b[0]-a[0])*111.3,(b[1]-a[1])*111.3*KLAT);
+  if(km<0.15)return null;const u=Math.max(0,Math.min(1,(tc-f.T[i])/g));const pl=route(a,b,f.S[i],f.S[j]);const r=along(pl,u);return {a,b,p:r.p,i:r.i,pl,from:f.T[i],to:f.T[j],km,si:f.S[i],sj:f.S[j]};}
+// corba Catmull-Rom: moviment continu, sense frenar a cada pas de temps
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return .5*(2*p1+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);}
+function coaAt(f,a,b){const i=lb(f.T,a),j=lb(f.T,b);if(j<=i)return null;let sw=0,sl=0,so=0,bn=-1,bs=0;for(let k=i;k<j;k++){const w=f.N[k];sw+=w;sl+=f.LA[k]*w;so+=f.LO[k]*w;if(w>bn){bn=w;bs=f.S[k];}}return [sl/sw,so/sw,sw,bs];}
+// ---- mantenir-se al mar: màscara terra/mar (dibuixada a partir de la capa de terra) i camins per mar precalculats
+const MASKDEF=[{bb:[41.6,42.55,2.75,3.4],w:3200,keys:["landhi"]},{bb:[38.8,43.8,0,6],w:4000,keys:["land"]}];let MASKS=[];
+function buildMasks(){MASKS=[];for(const d of MASKDEF){const [la0,la1,lo0,lo1]=d.bb;const w=d.w,h=Math.round(w*(la1-la0)/((lo1-lo0)*KLAT));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.fillStyle="#000";
+  const X=lo=>(lo-lo0)/(lo1-lo0)*w,Y=la=>(la1-la)/(la1-la0)*h;
+  for(const k of d.keys)for(const p of (M.geo[k]||[])){if(p.g.type!=="Polygon")continue;g.beginPath();for(const ring of p.g.coordinates){ring.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.closePath();}g.fill("evenodd");}
+  const im=g.getImageData(0,0,w,h).data;const m=new Uint8Array(w*h);for(let i=0;i<w*h;i++)m[i]=im[i*4+3]>127?1:0;MASKS.push({la0,la1,lo0,lo1,w,h,m});}}
+function isLand(la,lo){for(const k of MASKS){if(la<k.la0||la>k.la1||lo<k.lo0||lo>k.lo1)continue;const x=Math.floor((lo-k.lo0)/(k.lo1-k.lo0)*k.w),y=Math.floor((k.la1-la)/(k.la1-k.la0)*k.h);return k.m[y*k.w+x]===1;}return false;}
+// factor (0-1) per reduir el moviment aleatori i la separació perquè el punt no caigui a terra
+function seaK(la,lo,f,jx,jy){const w=wanderAt(f);for(const s of [1,.6,.3,0]){if(!isLand(la+(w[0]-jy/view.k)*s,lo+(w[1]+jx/(view.k*KLAT))*s))return s;}return 0;}
+function route(a,b,sa,sb){if(sa==null||sb==null||sa===sb||!M.paths)return [a,b];const p=M.paths[sa<sb?sa+"-"+sb:sb+"-"+sa];if(!p)return [a,b];const q=sa<sb?p:p.slice().reverse();return [a,...q.slice(1,-1),b];}
+function along(pl,u){const L=[0];for(let i=1;i<pl.length;i++)L.push(L[i-1]+Math.hypot(pl[i][0]-pl[i-1][0],(pl[i][1]-pl[i-1][1])*KLAT));const tot=L[L.length-1];
+  if(!tot)return {p:[pl[0][0],pl[0][1]],i:0};const t=u*tot;let i=1;while(i<pl.length-1&&L[i]<t)i++;const seg=L[i]-L[i-1]||1,v=(t-L[i-1])/seg;
+  return {p:[pl[i-1][0]+(pl[i][0]-pl[i-1][0])*v,pl[i-1][1]+(pl[i][1]-pl[i-1][1])*v],i};}
+// period aggregates
+let agg={use:[],flows:new Map(),fish:0,sp:0,det:0,diel:new Array(24).fill(0)};
+function recompute(){
+  const vis=visibleFish(); const use=ST.map(()=>new Map()); const flows=new Map(); const diel=new Array(24).fill(0);
+  let nf_=0,det=0;const sps=new Set();
+  for(const f of vis){const i0=lb(f.T,S.t0),i1=lb(f.T,S.t1);if(i1<=i0)continue;nf_++;sps.add(f.sp);
+    let prevS=-1,prevT=-1e9;
+    for(let k=i0;k<i1;k++){det+=f.N[k];const s=f.S[k];const m=use[s];m.set(f.sp,(m.get(f.sp)||0)+1);diel[localHour(f.T[k])]++;
+      if(prevS>=0&&s!==prevS&&f.T[k]-prevT<=24){const key=prevS+"-"+s;flows.set(key,(flows.get(key)||0)+1);}
+      prevS=s;prevT=f.T[k];}}
+  agg={use,flows,fish:nf_,sp:sps.size,det,diel};
+  $("s-fish").textContent=nf.format(nf_);$("s-sp").textContent=sps.size;$("s-det").textContent=det>=1e4?(det/1000).toFixed(det>=1e5?0:1).replace(".",",")+" k":nf.format(det);
+  legend();drawTimeline();drawDiel();showStation();draw();
+}
+function drawUse(){
+  const tot=agg.use.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const mx=Math.max(1,...tot);
+  ST.forEach((s,i)=>{if(!tot[i])return;const [x,y]=proj(s.lat,s.lon);const R=6+22*Math.sqrt(tot[i]/mx);let a=-Math.PI/2;
+    ctx.globalAlpha=.55;for(const [sp,v] of [...agg.use[i]].sort((p,q)=>q[1]-p[1])){const da=v/tot[i]*Math.PI*2;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,R,a,a+da);ctx.closePath();ctx.fillStyle=spMap.get(sp).color;ctx.fill();a+=da;}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.strokeStyle="#0d1d2b";ctx.lineWidth=1;ctx.stroke();});
+}
+function drawFlows(){
+  const arr=[...agg.flows];if(!arr.length)return;const mx=Math.max(...arr.map(a=>a[1]));
+  for(const [key,v] of arr.sort((a,b)=>a[1]-b[1])){const [a,b]=key.split("-").map(Number);const A=ST[a],B=ST[b];
+    const [x1,y1]=proj(A.lat,A.lon),[x2,y2]=proj(B.lat,B.lon);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)continue;
+    const cx=(x1+x2)/2-dy*.18,cy=(y1+y2)/2+dx*.18;const w=.8+4.5*Math.sqrt(v/mx);
+    ctx.strokeStyle=`rgba(201,120,12,${.25+.6*Math.sqrt(v/mx)})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
+    // arrow head
+    const ang=Math.atan2(y2-cy,x2-cx),h=4+w;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*Math.cos(ang-.4),y2-h*Math.sin(ang-.4));ctx.lineTo(x2-h*Math.cos(ang+.4),y2-h*Math.sin(ang+.4));ctx.fill();}
+}
+function legend(){
+  const cnt=new Map();for(const f of visibleFish())if(lb(f.T,S.t1)>lb(f.T,S.t0))cnt.set(f.sp,(cnt.get(f.sp)||0)+1);
+  let h="";
+  if(cnt.size){h+=`<h3>${t("lg_sp")}</h3>`+SP.filter(s=>cnt.has(s.name)).map(s=>{const c=cn(s.name);
+    return `<div class="li"><i style="background:${s.color}"></i><span>${c?c+`<em>${s.name}</em>`:`<span style="font-style:italic">${s.name}</span>`}</span><b title="${t("n_ind")}">${cnt.get(s.name)}</b></div>`;}).join("");}
+  if($("L-hab").checked)h+=`<h3 class="gap">${t("lg_hab")}</h3>`+Object.entries(HABC).map(([k,c])=>`<div class="li hab"><i style="background:${c}"></i><span>${t("hab_"+k)}</span><b></b></div>`).join("");
+  $("legend").innerHTML=h;
+}
+// hover/click
+function trTxt(r){const d=((r.to-r.from)/24);const ds=d<1?Math.round(d*24)+" h":dec(d,1)+" "+t("days");
+  return r.km<0.15?t("tr_still",{d:ds,s:ST[r.si].code}):t("tr_move",{a:ST[r.si].code,b:ST[r.sj].code,km:r.km<10?dec(r.km,1):Math.round(r.km),d:ds});}
+function hover(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=10;
+  for(const p of positions){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p;}}
+  const tip=$("tip");
+  if(best){const f=best.f;S.hoverFish=f.id;tip.style.display="block";tip.style.left=Math.min(W-250,x+14)+"px";tip.style.top=(y+12)+"px";
+    tip.innerHTML=`<b>${f.id}</b><br><em>${f.sp}</em>${cn(f.sp)?" ("+cn(f.sp)+")":""}<br>${f.len?f.len+" cm · ":""}${f.sex?f.sex+" · ":""}${f.proj}<br>${best.live?nf.format(best.n)+" "+t("detstep"):best.transit?trTxt(best.transit):t("lastdet")+fmtDT.format(hToDate(best.last))}`;
+    showFish(f);}
+  else{const s=nearestStation(x,y,8);if(s){tip.style.display="block";tip.style.left=(x+14)+"px";tip.style.top=(y+12)+"px";tip.innerHTML=`<b>${s.code}</b> ${s.name}<br>${s.hab||t("nohab")}${s.depth?" · "+s.depth+" m":""}`;}else tip.style.display="none";S.hoverFish=null;}
+  if(!S.playing)draw();
+}
+function nearestStation(x,y,tol){let b=null,bd=tol;for(const s of ST){const [sx,sy]=proj(s.lat,s.lon);const d=Math.hypot(sx-x,sy-y);if(d<bd){bd=d;b=s;}}return b;}
+function click(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+  for(const p of positions)if(Math.hypot(p.x-x,p.y-y)<8){S.fish=p.f.id;buildFishSel();recompute();showFish(p.f);return;}
+  const s=nearestStation(x,y,10);S.station=s;showStation();draw();}
+let lastDetail=null;
+function showFish(f){lastDetail=["f",f];const rel=f.rel?fmtD.format(hToDate(f.rel)):"–";
+  $("detail").innerHTML=`<div><b>${f.id}</b> · <em>${f.sp}</em>${cn(f.sp)?" ("+cn(f.sp)+")":""}</div><table>
+  <tr><td class="k">${t("f_len")}</td><td>${f.len?f.len+" cm":"–"}</td></tr><tr><td class="k">${t("f_sex")}</td><td>${f.sex||"–"}</td></tr>
+  <tr><td class="k">${t("f_rel")}</td><td>${rel}${f.relzone?" · "+f.relzone:""}</td></tr><tr><td class="k">${t("f_tag")}</td><td>${f.tag||"–"}</td></tr>
+  <tr><td class="k">${t("f_proj")}</td><td>${f.proj}</td></tr><tr><td class="k">${t("f_span")}</td><td>${fmtD.format(hToDate(f.first))} – ${fmtD.format(hToDate(f.last))}</td></tr>
+  <tr><td class="k">${t("f_hours")}</td><td>${nf.format(f.hours)}</td></tr><tr><td class="k">${t("f_det")}</td><td>${nf.format(f.det)}</td></tr></table>
+  <div class="row" style="margin-top:6px"><button type="button" id="fit-fish">${t("f_fit")}</button></div>`;
+  $("fit-fish").onclick=()=>{S.fish=f.id;buildFishSel();setRange(Math.floor(f.first/24)*24,Math.ceil((f.last+1)/24)*24);};}
+function showStation(){const s=S.station;if(!s)return;const i=ST.indexOf(s);const m=agg.use[i]||new Map();
+  const rows=[...m].sort((a,b)=>b[1]-a[1]).map(([sp,v])=>`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${spMap.get(sp).color};margin-right:6px"></i>${cn(sp)||sp}</td><td>${nf.format(v)} h</td></tr>`).join("");
+  const fishHere=new Set();for(const f of visibleFish()){const i0=lb(f.T,S.t0),i1=lb(f.T,S.t1);for(let k=i0;k<i1;k++)if(f.S[k]===i){fishHere.add(f.id);break;}}
+  $("detail").innerHTML=`<div><b>${s.code}</b> · ${s.name} <span class="k">(${s.zone})</span></div><div class="k">${s.hab||t("nohab")}${s.depth?" · "+s.depth+" m":""} · ${s.lat.toFixed(4)} N, ${s.lon.toFixed(4)} E</div>
+  <div style="margin-top:4px">${t("st_n",{n:fishHere.size})}</div><table>${rows||'<tr><td class="k">'+t("st_none")+'</td><td></td></tr>'}</table>`;}
+// timeline
+const tl=$("tl"),tctx=tl.getContext("2d");let tlDrag=null;
+function tlX(h){const r=tl.getBoundingClientRect();return 40+(h-dayStart)/((tMax+24-dayStart))*(r.width-52);}
+function tlH(x){const r=tl.getBoundingClientRect();return dayStart+(x-40)/(r.width-52)*(tMax+24-dayStart);}
+let tlBase=null;
+function drawTimeline(){if(!M)return;const r=tl.getBoundingClientRect();const w=r.width,h=r.height;if(!w)return;
+  tlBase=document.createElement("canvas");tlBase.width=w*dpr;tlBase.height=h*dpr;const c=tlBase.getContext("2d");c.scale(dpr,dpr);
+  c.fillStyle="#0d1d2b";c.fillRect(0,0,w,h);
+  const vis=visibleFish();const ids=new Map(vis.map(f=>[f.id,f]));
+  const D=dailyFish.length;const cnt=new Array(D);let mx=1;
+  for(let d=0;d<D;d++){const m=new Map();for(const id of dailyFish[d]){const f=ids.get(id);if(f)m.set(f.sp,(m.get(f.sp)||0)+1);}cnt[d]=m;let s=0;for(const v of m.values())s+=v;if(s>mx)mx=s;}
+  const top=10,bot=h-20,ph=bot-top;const rmx=Math.max(...activeRec);
+  // receivers active (area)
+  c.fillStyle="#2a466066";c.beginPath();c.moveTo(tlX(dayStart),bot);for(let d=0;d<D;d++)c.lineTo(tlX(dayStart+d*24),bot-activeRec[d]/rmx*ph);c.lineTo(tlX(dayStart+D*24),bot);c.fill();
+  // grid
+  c.strokeStyle="#2a4660";c.lineWidth=1;c.fillStyle="#93a8b8";c.font="10.5px Barlow, sans-serif";c.textAlign="right";
+  const tick=mx>40?20:mx>15?10:5;for(let v=tick;v<=mx;v+=tick){const y=bot-v/mx*ph;c.beginPath();c.moveTo(40,y);c.lineTo(w-12,y);c.globalAlpha=.4;c.stroke();c.globalAlpha=1;c.fillText(v,34,y+3);}
+  c.fillText("0",34,bot+3);
+  // stacked bars
+  const bw=Math.max(1,(w-52)/D);
+  for(let d=0;d<D;d++){let y=bot;const x=tlX(dayStart+d*24);for(const sp of SP){const v=cnt[d].get(sp.name);if(!v)continue;const hh=v/mx*ph;c.fillStyle=sp.color;c.fillRect(x,y-hh,Math.ceil(bw),hh);y-=hh;}}
+  // years
+  c.textAlign="center";c.fillStyle="#93a8b8";const y0=new Date(dayStart*H).getUTCFullYear(),y1=new Date(tMax*H).getUTCFullYear();
+  for(let y=y0;y<=y1+1;y++){const hh=Date.UTC(y,0,1)/H;if(hh<dayStart||hh>tMax+24)continue;const x=tlX(hh);c.strokeStyle="#93a8b8";c.beginPath();c.moveTo(x,bot);c.lineTo(x,bot+4);c.stroke();c.fillText(y,x+((w-52)/(D/365))/2,bot+15);}
+  c.save();c.translate(11,(top+bot)/2);c.rotate(-Math.PI/2);c.fillText(t("tl_axis"),0,0);c.restore();
+  drawTimelineCursor();}
+function drawTimelineCursor(){if(!tlBase)return;const r=tl.getBoundingClientRect();const w=r.width,h=r.height;tctx.setTransform(dpr,0,0,dpr,0,0);tctx.drawImage(tlBase,0,0,w,h);
+  const a=tlX(S.t0),b=tlX(S.t1);tctx.fillStyle="#f2b84b22";tctx.fillRect(a,4,Math.max(2,b-a),h-22);tctx.strokeStyle="#f2b84b";tctx.lineWidth=1;tctx.strokeRect(a+.5,4.5,Math.max(2,b-a),h-23);
+  const x=tlX(S.cur+S.frac*S.step);tctx.fillStyle="#ffffff";tctx.fillRect(x-1,2,2,h-18);}
+// cronologia: arrossegar = triar un període nou; clic = situar el cursor; arrossegar la línia blanca = moure el cursor; doble clic = tot el període
+tl.addEventListener("pointerdown",e=>{const r=tl.getBoundingClientRect();const x=e.clientX-r.left;const h=tlH(x);tl.setPointerCapture(e.pointerId);
+  if(Math.abs(x-tlX(S.cur+S.frac*S.step))<=6){tlDrag={mode:"cursor"};setCursor(h);}else tlDrag={mode:"pending",start:h,x0:x};});
+tl.addEventListener("pointermove",e=>{if(!tlDrag)return;const r=tl.getBoundingClientRect();const x=e.clientX-r.left,h=tlH(x);
+  if(tlDrag.mode==="pending"&&Math.abs(x-tlDrag.x0)>4)tlDrag.mode="brush";
+  if(tlDrag.mode==="cursor")setCursor(h);else if(tlDrag.mode==="brush"){const a=Math.min(tlDrag.start,h),b=Math.max(tlDrag.start,h);S.t0=Math.max(dayStart,Math.floor(a/24)*24);S.t1=Math.min(fullEnd(),Math.max(S.t0+24,Math.ceil(b/24)*24));S.cur=S.t0;S.frac=0;drawTimelineCursor();}});
+tl.addEventListener("pointerup",e=>{if(!tlDrag)return;if(tlDrag.mode==="brush"){resetTails();syncDates();recompute();}
+  else if(tlDrag.mode==="pending"&&tlDrag.start>=S.t0&&tlDrag.start<S.t1)setCursor(tlDrag.start);tlDrag=null;});
+tl.addEventListener("dblclick",()=>setRange(dayStart,fullEnd()));
+function fullEnd(){return (Math.floor(tMax/24)+1)*24;}
+function setCursor(h){resetTails();S.frac=0;S.cur=Math.max(S.t0,Math.min(S.t1-S.step,Math.floor(h/S.step)*S.step));draw();}
+function setRange(a,b){resetTails();S.t0=a;S.t1=b;S.cur=a;S.frac=0;syncDates();recompute();}
+function syncDates(){$("d0").value=isoDay(S.t0);$("d1").value=isoDay(S.t1-1);}
+// diel
+function drawDiel(){const d=$("diel");const r=d.getBoundingClientRect();if(!r.width)return;const c=d.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height;c.clearRect(0,0,w,h);
+  const v=agg.diel,mx=Math.max(1,...v);const L=4,R=w-4,bh=h-18,bw=(R-L)/24;
+  c.fillStyle="#0d1d2b";c.fillRect(L,0,bw*7,bh);c.fillRect(L+bw*20,0,bw*4,bh);
+  for(let i=0;i<24;i++){const hh=v[i]/mx*(bh-4);c.fillStyle="#f2b84b";c.fillRect(L+i*bw+1,bh-hh,bw-2,hh);}
+  c.fillStyle="#93a8b8";c.font="10.5px Barlow, sans-serif";c.textAlign="center";for(const i of [0,6,12,18,24])c.fillText(i+"h",Math.min(R-8,Math.max(L+8,L+i*bw)),h-4);}
+// playback
+let lastTs=0,tween=null;
+const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sps(){return +$("speed").value/3;}// passos per segon
+function loop(ts){const dt=lastTs?Math.min(.25,(ts-lastTs)/1000):0;lastTs=ts;
+  if(S.playing){S.frac+=dt*sps();while(S.frac>=1){S.frac-=1;S.cur+=S.step;if(S.cur+S.step>S.t1){S.cur=S.t0;S.frac=0;}}}
+  if(S.playing||tween||(S.wander>0&&!RM&&!document.hidden)){S.at+=dt;draw();}
+  requestAnimationFrame(loop);}
+function stepBy(n){if(S.playing)return;
+  if(n>0&&S.cur+S.step>=S.t1)return; if(n<0&&S.cur<=S.t0&&!S.frac)return;
+  if(n<0){resetTails();S.cur-=S.step;S.frac=1;}
+  if(RM){S.frac=0;if(n>0)S.cur+=S.step;draw();return;}
+  const start=performance.now(),dur=450,f0=S.frac,f1=n>0?1:0;tween=start;
+  const tick=now=>{if(tween!==start)return;const p=Math.min(1,(now-start)/dur);S.frac=f0+(f1-f0)*p;
+    if(p>=1){if(n>0){S.cur+=S.step;}S.frac=0;tween=null;draw();return;}draw();requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);}
+$("play").onclick=()=>{S.playing=!S.playing;tween=null;$("play").textContent=S.playing?t("pause"):t("play");draw();};
+$("fwd").onclick=()=>stepBy(1);$("back").onclick=()=>stepBy(-1);
+$("step").onchange=e=>{resetTails();S.step=+e.target.value;S.frac=0;S.cur=Math.floor(S.cur/S.step)*S.step;if(S.cur<S.t0)S.cur=S.t0;draw();};
+$("d0").onchange=$("d1").onchange=()=>{let a=dayToH($("d0").value),b=dayToH($("d1").value)+24;if(isNaN(a)||isNaN(b))return;if(b<=a)b=a+24;setRange(a,b);};
+$("fullrange").onclick=()=>setRange(dayStart,fullEnd());
+$("sp-search").oninput=buildSpeciesList;
+$("sp-all").onclick=()=>{for(const s of SP)S.sel.add(s.name);S.fish="";buildSpeciesList();buildFishSel();recompute();};
+$("sp-none").onclick=()=>{S.sel.clear();S.fish="";buildSpeciesList();buildFishSel();recompute();};
+$("minh").onchange=e=>{S.minh=Math.max(1,+e.target.value||1);buildSpeciesList();buildFishSel();recompute();};
+$("fishsel").onchange=e=>{S.fish=e.target.value;recompute();};
+$("zonefil").onchange=e=>{S.zone=e.target.value;S.fish="";buildFishSel();recompute();};
+$("gapd").onchange=e=>{S.gap=Math.max(1,Math.min(365,+e.target.value||10))*24;resetTails();draw();};
+$("zonego").onchange=e=>{const z=e.target.value;if(!z){homeView();}else{const b=ZONES.get(z);fitBox(q(b.la,.03),q(b.la,.97),q(b.lo,.03),q(b.lo,.97),1.5);}resetTails();draw();};
+$("trail").onchange=e=>{S.trail=Math.max(0,Math.min(6,+e.target.value||0));draw();};
+$("wander").onchange=e=>{S.wander=Math.max(0,Math.min(400,+e.target.value||0));resetTails();draw();};
+for(const id of ["L-hab","L-mpa"])$(id).onchange=()=>{base=null;legend();draw();};
+for(const id of ["L-transit","L-night","L-trail","L-ghost","L-flow","L-use","L-rec","L-lab"])$(id).onchange=()=>draw();
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();$("play").click();}if(e.key==="ArrowRight")stepBy(1);if(e.key==="ArrowLeft")stepBy(-1);});
+function setLang(l,first){if(!I18N[l])return;LANG=l;try{localStorage.setItem("resmed_lang",l);}catch(e){}
+  const L=LOCALES[l];document.documentElement.lang=l;document.title=t("title");
+  fmtD=new Intl.DateTimeFormat(L,{timeZone:"Europe/Madrid",day:"2-digit",month:"short",year:"numeric"});
+  fmtDT=new Intl.DateTimeFormat(L,{timeZone:"Europe/Madrid",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  nf=new Intl.NumberFormat(L);
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-title]").forEach(e=>e.title=t(e.dataset.i18nTitle));
+  document.querySelectorAll("[data-i18n-aria]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false"));
+  const hl=$("helplink");if(hl)hl.href=t("guide");
+  $("play").textContent=S.playing?t("pause"):t("play");
+  if(first||!M){$("detail").textContent=t("detailnote");return;}
+  for(const id of ["zonego","zonefil"])for(const o of $(id).options)if(o.value)o.textContent=zoneName(o.value);
+  buildSpeciesList();buildFishSel();legend();drawTimeline();drawDiel();
+  if(S.station)showStation();else if(lastDetail)showFish(lastDetail[1]);else $("detail").textContent=t("detailnote");
+  draw();}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);if(location.hash)history.replaceState(null,"",location.pathname+location.search+"#"+b.dataset.lang);});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1).toLowerCase();if(I18N[h]&&h!==LANG)setLang(h);});
+setLang(LANG,true);
+load().catch(err=>{$("loading").textContent=t("loaderr")+err.message;});
+</script>
+</body>
+</html>
