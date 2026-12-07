@@ -197,13 +197,7 @@ header a.help:hover{border-color:var(--accent)}
     <section class="note" data-i18n="foot"></section>
   </aside>
 </main>
-<script src="data_meta.js"></script>
-<script src="data_tracks_1.js"></script>
-<script src="data_tracks_2.js"></script>
-<script src="data_tracks_3.js"></script>
-<script src="data_tracks_4.js"></script>
-<script src="data_tracks_5.js"></script>
-<script src="data_tracks_6.js"></script>
+<script src="data_m.js"></script>
 <script>
 "use strict";
 const H=3600e3;
@@ -234,13 +228,29 @@ function localHour(h){const y=new Date(h*H).getUTCFullYear();const r=dstRange(y)
 function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296;}
 function fallbackColor(code){const h=Math.round(hash(code)*360);return `hsl(${h} 65% 62%)`;}
 
+// dades codificades (binari comprimit i barrejat): vegeu preparacio/encode_web.py
+const KSEED=0x5E3D11A7;
+function unscr(b){let x=KSEED>>>0;for(let i=0;i<b.length;i++){x=(Math.imul(x,1664525)+1013904223)>>>0;b[i]^=x>>>24;}return b;}
+async function unpack(str){const bin=atob(str);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);unscr(b);
+  const st=new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));return new Uint8Array(await new Response(st).arrayBuffer());}
+function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement("script");e.src=src;e.onload=res;e.onerror=()=>rej(new Error(src));document.head.appendChild(e);});}
 async function load(){
-  const RD=window.RD||{};if(!RD.meta)throw new Error("data_meta.js");const m=RD.meta;const tr={};for(const k of Object.keys(RD))if(k.startsWith("tracks_"))Object.assign(tr,RD[k]);
+  const RD=window.RD||{};if(!RD.m)throw new Error("data_m.js");
+  for(let i=1;i<=RD.np;i++)if(!RD["p"+i])await loadScript("data_p"+i+".js");
+  const m=JSON.parse(new TextDecoder().decode(await unpack(RD.m)));
+  let pk="";for(let i=1;i<=RD.np;i++)pk+=RD["p"+i];
+  const buf=await unpack(pk),dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength),td=new TextDecoder();let o=0;const tr={};
+  const nF=dv.getUint32(o,true);o+=4;
+  for(let k=0;k<nF;k++){const L=dv.getUint16(o,true);o+=2;const id=td.decode(buf.subarray(o,o+L));o+=L;const n=dv.getUint32(o,true);o+=4;
+    const T=new Int32Array(n),y=new Int32Array(n),x=new Int32Array(n),nn=new Uint16Array(n),ss=new Uint16Array(n);
+    for(let i=0;i<n;i++,o+=4)T[i]=dv.getInt32(o,true);for(let i=0;i<n;i++,o+=4)y[i]=dv.getInt32(o,true);for(let i=0;i<n;i++,o+=4)x[i]=dv.getInt32(o,true);
+    for(let i=0;i<n;i++,o+=2)nn[i]=dv.getUint16(o,true);for(let i=0;i<n;i++,o+=2)ss[i]=dv.getUint16(o,true);
+    tr[id]={T,y,x,n:nn,s:ss};}
   M=m; ST=m.stations; const [LAT0,LON0]=m.origin;
   for(const f of m.fish){
-    const r=tr[f.id]; const n=r.t.length;
+    const r=tr[f.id]; const n=r.T.length;
     const T=new Int32Array(n),LA=new Float32Array(n),LO=new Float32Array(n),N=new Uint16Array(n),Sx=new Uint16Array(n);
-    let acc=0; for(let i=0;i<n;i++){acc+=r.t[i];T[i]=acc;LA[i]=LAT0+r.y[i]/1e5;LO[i]=LON0+r.x[i]/1e5;N[i]=Math.min(65535,r.n[i]);Sx[i]=r.s[i];}
+    for(let i=0;i<n;i++){T[i]=r.T[i];LA[i]=LAT0+r.y[i]/1e5;LO[i]=LON0+r.x[i]/1e5;N[i]=r.n[i];Sx[i]=r.s[i];}
     f.T=T;f.LA=LA;f.LO=LO;f.N=N;f.S=Sx;f.zs=new Set(f.zones);f.jit=hash(f.id)*Math.PI*2;f.jr=0.5+hash(f.id+"r")*0.5;
     F.push(f);fishById.set(f.id,f);
     let sp=spMap.get(f.sp); if(!sp){sp={name:f.sp,code:f.code,color:m.colors[f.code]||fallbackColor(f.code),fish:[]};spMap.set(f.sp,sp);SP.push(sp);}
@@ -509,10 +519,8 @@ function click(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=
   for(const p of positions)if(Math.hypot(p.x-x,p.y-y)<8){S.fish=p.f.id;buildFishSel();recompute();showFish(p.f);return;}
   const s=nearestStation(x,y,10);S.station=s;showStation();draw();}
 let lastDetail=null;
-function showFish(f){lastDetail=["f",f];const rel=f.rel?fmtD.format(hToDate(f.rel)):"–";
+function showFish(f){lastDetail=["f",f];
   $("detail").innerHTML=`<div><b>${f.id}</b> · <em>${f.sp}</em>${cn(f.sp)?" ("+cn(f.sp)+")":""}</div><table>
-  <tr><td class="k">${t("f_len")}</td><td>${f.len?f.len+" cm":"–"}</td></tr><tr><td class="k">${t("f_sex")}</td><td>${f.sex||"–"}</td></tr>
-  <tr><td class="k">${t("f_rel")}</td><td>${rel}${f.relzone?" · "+f.relzone:""}</td></tr><tr><td class="k">${t("f_tag")}</td><td>${f.tag||"–"}</td></tr>
   <tr><td class="k">${t("f_proj")}</td><td>${f.proj}</td></tr><tr><td class="k">${t("f_span")}</td><td>${fmtD.format(hToDate(f.first))} – ${fmtD.format(hToDate(f.last))}</td></tr>
   <tr><td class="k">${t("f_hours")}</td><td>${nf.format(f.hours)}</td></tr><tr><td class="k">${t("f_det")}</td><td>${nf.format(f.det)}</td></tr></table>
   <div class="row" style="margin-top:6px"><button type="button" id="fit-fish">${t("f_fit")}</button></div>`;
